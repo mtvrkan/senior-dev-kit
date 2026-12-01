@@ -15,8 +15,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="mask-icon" href="favicon.svg" color="#D97757">
-<meta name="theme-color" content="#221e19" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07080d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef0f5" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Senior Dev Kit">
 <meta property="og:title" content="Senior Dev Kit">
@@ -55,6 +55,7 @@
         <a href="{{enHref}}" hreflang="en" lang="en">EN</a>
         <span class="is-current" aria-current="true">TR</span>
       </div>
+      <a class="head-gh" href="{{repoUrl}}" aria-label="GitHub'da kaynak kod"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
       <a class="head-cta" href="#install">Kur</a>
     </div>
   </div>
@@ -80,7 +81,7 @@
           <a class="btn btn--primary" href="#install">Üç satırda kur</a>
           <a class="btn btn--ghost" href="{{repoUrl}}">Kaynağa bak<span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <p class="hero-micro">MIT lisanslı · bağımlılık yok · Node.js 18+</p>
+        <ul class="trust" aria-label="Bir bakışta"><li>MIT lisanslı</li><li>Bağımlılık yok</li><li>Node.js 18+</li><li>{{gateStepCount}} adımlı sürüm kapısı</li></ul>
       </div>
 
       <figure class="term term--hero">
@@ -90,12 +91,12 @@
     </div>
 
     <dl class="rail">
-      <div><dt>Ajan</dt><dd>{{agents}}</dd></div>
-      <div><dt>Skill</dt><dd>{{skills}}</dd></div>
-      <div><dt>Kural dosyası</dt><dd>{{rules}}</dd></div>
-      <div><dt>Preset</dt><dd>{{presets}}</dd></div>
-      <div><dt>Referans doküman</dt><dd>{{agentDocs}}</dd></div>
-      <div><dt>Deny kuralı</dt><dd>{{denyRules}}</dd></div>
+      <div><dt>Ajan</dt><dd class="count" style="--to: {{agents}}"><span>{{agents}}</span></dd></div>
+      <div><dt>Skill</dt><dd class="count" style="--to: {{skills}}"><span>{{skills}}</span></dd></div>
+      <div><dt>Kural dosyası</dt><dd class="count" style="--to: {{rules}}"><span>{{rules}}</span></dd></div>
+      <div><dt>Preset</dt><dd class="count" style="--to: {{presets}}"><span>{{presets}}</span></dd></div>
+      <div><dt>Referans doküman</dt><dd class="count" style="--to: {{agentDocs}}"><span>{{agentDocs}}</span></dd></div>
+      <div><dt>Deny kuralı</dt><dd class="count" style="--to: {{denyRules}}"><span>{{denyRules}}</span></dd></div>
     </dl>
   </div>
 </section>
@@ -176,18 +177,50 @@
 
     <div class="econ">
       <div class="econ-panel reveal">
-        <p class="econ-figure"><b>{{alwaysLoadedLines}}</b><span>satır her turda yükleniyor</span></p>
-        <div class="meter" role="img" aria-label="Kural setinin {{totalRuleLines}} satırının {{alwaysLoadedLines}} satırı koşulsuz yükleniyor — yüzde {{alwaysLoadedShare}}">
-          <span class="meter-fill" style="width:{{alwaysLoadedShare}}%"></span>
+        <div class="econ-main">
+          <p class="econ-figure"><b class="count" style="--to: {{alwaysLoadedLines}}"><span>{{alwaysLoadedLines}}</span></b><span>satır her turda yükleniyor</span></p>
+          <div class="econ-bar">
+            <p class="econ-bar-head"><span>Kural setindeki payı</span><b>{{alwaysLoadedShare}}%</b></p>
+            <div class="meter" role="img" aria-label="Kural setinin {{totalRuleLines}} satırının {{alwaysLoadedLines}} satırı koşulsuz yükleniyor — yüzde {{alwaysLoadedShare}}">
+              <span class="meter-fill" style="width: {{alwaysLoadedShare}}%"></span>
+            </div>
+            <p class="econ-scale"><span>{{alwaysLoadedLines}} yüklü</span><span>toplam {{totalRuleLines}} satır</span></p>
+          </div>
+          <div class="econ-bar">
+            <p class="econ-bar-head"><span>Sürekli yüklenen bütçe</span><b>{{alwaysLoadedLines}} / {{combinedBudget}}</b></p>
+            <div class="meter meter--budget" role="img" aria-label="{{combinedBudget}} satırlık tavanın {{alwaysLoadedLines}} satırı kullanımda">
+              <span class="meter-fill" style="width: calc({{alwaysLoadedLines}} / {{combinedBudget}} * 100%)"></span>
+            </div>
+            <p class="econ-scale"><span>bir betik denetliyor, tavsiye değil</span><span>tavan {{combinedBudget}}</span></p>
+          </div>
         </div>
-        <p class="econ-scale"><span>kural setinin %{{alwaysLoadedShare}}&apos;i</span><span>toplam {{totalRuleLines}} satır</span></p>
-        <dl class="econ-grid">
-          <div><dt>Koşulsuz</dt><dd>{{alwaysLoadedFiles}} dosya, {{combinedBudget}} satır tavanıyla</dd></div>
-          <div><dt>Yola bağlı</dt><dd>{{pathScopedRules}} kural dosyası</dd></div>
-          <div><dt>İstek üzerine</dt><dd>{{agentDocs}} referans doküman</dd></div>
-        </dl>
+        <ul class="econ-grid">
+        <li class="econ-card econ-card--always">
+          <span class="econ-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
+          <div class="econ-card-body">
+            <p class="econ-kind">Koşulsuz<span class="econ-pill">her tur</span></p>
+            <p class="econ-value">{{alwaysLoadedFiles}} dosya</p>
+            <p class="econ-desc">Protokol ve temel kurallar her turda yüklenir; toplamı {{combinedBudget}} satırı geçemez.</p>
+          </div>
+        </li>
+        <li class="econ-card econ-card--path">
+          <span class="econ-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m10 12 2 2 4-4"/></svg></span>
+          <div class="econ-card-body">
+            <p class="econ-kind">Yola bağlı<span class="econ-pill">eşleşince</span></p>
+            <p class="econ-value">{{pathScopedRules}} kural dosyası</p>
+            <p class="econ-desc">Her biri yalnızca dokunduğun dosya glob&apos;una uyduğunda yüklenir — Flutter projesi REST kurallarını ödemez.</p>
+          </div>
+        </li>
+        <li class="econ-card econ-card--demand">
+          <span class="econ-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2"/><path d="M9 7h6M9 11h4"/></svg></span>
+          <div class="econ-card-body">
+            <p class="econ-kind">İstek üzerine<span class="econ-pill">istenince</span></p>
+            <p class="econ-value">{{agentDocs}} referans doküman</p>
+            <p class="econ-desc">Yalnızca bir beceri istediğinde okunur — önceden yüklenmez.</p>
+          </div>
+        </li>
+        </ul>
       </div>
-
     </div>
   </div>
 </section>
@@ -286,7 +319,7 @@ node claude/scripts/install.mjs</code></pre>
 
     <div class="bento">
       <article class="tile reveal">
-        <b>{{agents}}</b>
+        <b class="count" style="--to: {{agents}}"><span>{{agents}}</span></b>
         <p class="kind">ajan</p>
         <h3>Yazma yetkisi olmayan korumalar</h3>
         <p>
@@ -296,7 +329,7 @@ node claude/scripts/install.mjs</code></pre>
       </article>
 
       <article class="tile reveal">
-        <b>{{skills}}</b>
+        <b class="count" style="--to: {{skills}}"><span>{{skills}}</span></b>
         <p class="kind">skill</p>
         <h3>Her iş tipi için bir prosedür</h3>
         <p>
@@ -307,7 +340,7 @@ node claude/scripts/install.mjs</code></pre>
       </article>
 
       <article class="tile reveal">
-        <b>{{rules}}</b>
+        <b class="count" style="--to: {{rules}}"><span>{{rules}}</span></b>
         <p class="kind">kural dosyası</p>
         <h3>Arkasında kapı olan bir bağlam bütçesi</h3>
         <p>
@@ -319,7 +352,7 @@ node claude/scripts/install.mjs</code></pre>
 
       <article class="tile tile--wide reveal">
         <div>
-          <b>{{denyRules}}</b>
+          <b class="count" style="--to: {{denyRules}}"><span>{{denyRules}}</span></b>
           <p class="kind">deny kuralı</p>
           <h3>Modelin açmasına izin verilmeyen dosyalar</h3>
           <p>
@@ -397,10 +430,61 @@ node claude/scripts/install.mjs</code></pre>
 </main>
 
 <footer class="site-foot">
-  <div class="wrap foot">
-    <a class="foot-brand" href="{{trHref}}">{{mark}}<span>Senior Dev Kit</span></a>
-    <p class="foot-credit">Developed with <span class="heart" aria-hidden="true">♥</span><span class="visually-hidden">sevgiyle</span>
+  <div class="wrap">
+    <section class="foot-cta" aria-labelledby="foot-cta-title">
+      <div class="foot-cta-copy">
+        <h2 id="foot-cta-title">Ajanına neyin tehlikeli olduğunu öğret.</h2>
+        <p>Claude Code ve Codex'te birkaç satır, Antigravity'de tek komut. MIT lisanslı, bağımlılıksız; her koruma tasarımı gereği salt okunur.</p>
+      </div>
+      <div class="cta">
+        <a class="btn btn--primary" href="#install">Hemen kur</a>
+        <a class="btn btn--ghost" href="{{repoUrl}}">GitHub'da yıldızla<span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <div class="foot">
+      <div class="foot-main">
+        <a class="foot-brand" href="{{trHref}}">{{mark}}<span>Senior Dev Kit</span></a>
+        <p class="foot-tag">Claude Code, Codex ve Antigravity'yi kıdemli bir mühendislik ekibi gibi çalıştıran ajanlar, beceriler, kurallar ve korkuluklar.</p>
+        <a class="foot-release" href="{{repoUrl}}/releases"><span class="pulse-dot" aria-hidden="true"></span>v{{version}} · Sürüm notları</a>
+      </div>
+      <nav class="foot-cols" aria-label="Alt bilgi">
+        <div>
+          <h2>Ürün</h2>
+          <ul>
+            <li><a href="#compare">Yan yana</a></li>
+            <li><a href="#how">İşleyiş</a></li>
+            <li><a href="#economy">Bağlam ekonomisi</a></li>
+            <li><a href="#install">Kurulum</a></li>
+            <li><a href="#inside">İçindekiler</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Kaynaklar</h2>
+          <ul>
+            <li><a href="{{repoUrl}}#readme">README</a></li>
+            <li><a href="{{repoUrl}}/blob/main/CHANGELOG.md">Değişiklik günlüğü</a></li>
+            <li><a href="{{repoUrl}}/releases">Sürümler</a></li>
+            <li><a href="{{repoUrl}}/blob/main/CONTRIBUTING.md">Katkı rehberi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Proje</h2>
+          <ul>
+            <li><a href="{{repoUrl}}">GitHub</a></li>
+            <li><a href="{{repoUrl}}/issues">Sorunlar</a></li>
+            <li><a href="{{repoUrl}}/blob/main/SECURITY.md">Güvenlik politikası</a></li>
+            <li><a href="{{repoUrl}}/blob/main/LICENSE">MIT Lisansı</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="foot-base">
+      <p>© Senior Dev Kit · MIT lisanslı</p>
+      <p class="foot-credit">Developed with <span class="heart" aria-hidden="true">♥</span><span class="visually-hidden">sevgiyle</span>
       by <a href="{{authorUrl}}" rel="me">{{owner}}</a></p>
+    </div>
   </div>
 </footer>
 

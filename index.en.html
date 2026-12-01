@@ -15,8 +15,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="mask-icon" href="favicon.svg" color="#D97757">
-<meta name="theme-color" content="#221e19" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07080d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef0f5" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Senior Dev Kit">
 <meta property="og:title" content="Senior Dev Kit">
@@ -55,6 +55,7 @@
         <span class="is-current" aria-current="true">EN</span>
         <a href="{{trHref}}" hreflang="tr" lang="tr">TR</a>
       </div>
+      <a class="head-gh" href="{{repoUrl}}" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
       <a class="head-cta" href="#install">Install</a>
     </div>
   </div>
@@ -79,7 +80,7 @@
           <a class="btn btn--primary" href="#install">Install in three lines</a>
           <a class="btn btn--ghost" href="{{repoUrl}}">Read the source<span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <p class="hero-micro">MIT licensed · no dependencies · Node.js 18+</p>
+        <ul class="trust" aria-label="At a glance"><li>MIT licensed</li><li>No dependencies</li><li>Node.js 18+</li><li>{{gateStepCount}}-step release gate</li></ul>
       </div>
 
       <figure class="term term--hero">
@@ -89,12 +90,12 @@
     </div>
 
     <dl class="rail">
-      <div><dt>Agents</dt><dd>{{agents}}</dd></div>
-      <div><dt>Skills</dt><dd>{{skills}}</dd></div>
-      <div><dt>Rule files</dt><dd>{{rules}}</dd></div>
-      <div><dt>Presets</dt><dd>{{presets}}</dd></div>
-      <div><dt>Reference docs</dt><dd>{{agentDocs}}</dd></div>
-      <div><dt>Deny rules</dt><dd>{{denyRules}}</dd></div>
+      <div><dt>Agents</dt><dd class="count" style="--to: {{agents}}"><span>{{agents}}</span></dd></div>
+      <div><dt>Skills</dt><dd class="count" style="--to: {{skills}}"><span>{{skills}}</span></dd></div>
+      <div><dt>Rule files</dt><dd class="count" style="--to: {{rules}}"><span>{{rules}}</span></dd></div>
+      <div><dt>Presets</dt><dd class="count" style="--to: {{presets}}"><span>{{presets}}</span></dd></div>
+      <div><dt>Reference docs</dt><dd class="count" style="--to: {{agentDocs}}"><span>{{agentDocs}}</span></dd></div>
+      <div><dt>Deny rules</dt><dd class="count" style="--to: {{denyRules}}"><span>{{denyRules}}</span></dd></div>
     </dl>
   </div>
 </section>
@@ -174,18 +175,50 @@
 
     <div class="econ">
       <div class="econ-panel reveal">
-        <p class="econ-figure"><b>{{alwaysLoadedLines}}</b><span>lines load on every turn</span></p>
-        <div class="meter" role="img" aria-label="{{alwaysLoadedLines}} of {{totalRuleLines}} rule-set lines load unconditionally — {{alwaysLoadedShare}} percent">
-          <span class="meter-fill" style="width:{{alwaysLoadedShare}}%"></span>
+        <div class="econ-main">
+          <p class="econ-figure"><b class="count" style="--to: {{alwaysLoadedLines}}"><span>{{alwaysLoadedLines}}</span></b><span>lines load on every turn</span></p>
+          <div class="econ-bar">
+            <p class="econ-bar-head"><span>Share of the rule set</span><b>{{alwaysLoadedShare}}%</b></p>
+            <div class="meter" role="img" aria-label="{{alwaysLoadedLines}} of {{totalRuleLines}} rule-set lines load unconditionally — {{alwaysLoadedShare}} percent">
+              <span class="meter-fill" style="width: {{alwaysLoadedShare}}%"></span>
+            </div>
+            <p class="econ-scale"><span>{{alwaysLoadedLines}} loaded</span><span>{{totalRuleLines}} lines in total</span></p>
+          </div>
+          <div class="econ-bar">
+            <p class="econ-bar-head"><span>Always-loaded budget</span><b>{{alwaysLoadedLines}} / {{combinedBudget}}</b></p>
+            <div class="meter meter--budget" role="img" aria-label="{{alwaysLoadedLines}} of a {{combinedBudget}}-line cap in use">
+              <span class="meter-fill" style="width: calc({{alwaysLoadedLines}} / {{combinedBudget}} * 100%)"></span>
+            </div>
+            <p class="econ-scale"><span>enforced by a script, not a guideline</span><span>cap {{combinedBudget}}</span></p>
+          </div>
         </div>
-        <p class="econ-scale"><span>{{alwaysLoadedShare}}% of the rule set</span><span>{{totalRuleLines}} lines in total</span></p>
-        <dl class="econ-grid">
-          <div><dt>Unconditional</dt><dd>{{alwaysLoadedFiles}} files, capped at {{combinedBudget}} lines</dd></div>
-          <div><dt>Path-scoped</dt><dd>{{pathScopedRules}} rule files</dd></div>
-          <div><dt>On demand</dt><dd>{{agentDocs}} reference docs</dd></div>
-        </dl>
+        <ul class="econ-grid">
+        <li class="econ-card econ-card--always">
+          <span class="econ-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
+          <div class="econ-card-body">
+            <p class="econ-kind">Unconditional<span class="econ-pill">every turn</span></p>
+            <p class="econ-value">{{alwaysLoadedFiles}} files</p>
+            <p class="econ-desc">The protocol and the core rules, loaded on every turn under a combined cap of {{combinedBudget}} lines.</p>
+          </div>
+        </li>
+        <li class="econ-card econ-card--path">
+          <span class="econ-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m10 12 2 2 4-4"/></svg></span>
+          <div class="econ-card-body">
+            <p class="econ-kind">Path-scoped<span class="econ-pill">on match</span></p>
+            <p class="econ-value">{{pathScopedRules}} rule files</p>
+            <p class="econ-desc">Each loads only when a file you touch matches its glob — a Flutter repo never pays for REST rules.</p>
+          </div>
+        </li>
+        <li class="econ-card econ-card--demand">
+          <span class="econ-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2"/><path d="M9 7h6M9 11h4"/></svg></span>
+          <div class="econ-card-body">
+            <p class="econ-kind">On demand<span class="econ-pill">when asked</span></p>
+            <p class="econ-value">{{agentDocs}} reference docs</p>
+            <p class="econ-desc">Read only when a skill asks for one — never preloaded.</p>
+          </div>
+        </li>
+        </ul>
       </div>
-
     </div>
   </div>
 </section>
@@ -284,7 +317,7 @@ node claude/scripts/install.mjs</code></pre>
 
     <div class="bento">
       <article class="tile reveal">
-        <b>{{agents}}</b>
+        <b class="count" style="--to: {{agents}}"><span>{{agents}}</span></b>
         <p class="kind">agents</p>
         <h3>Guards that cannot write</h3>
         <p>
@@ -295,7 +328,7 @@ node claude/scripts/install.mjs</code></pre>
       </article>
 
       <article class="tile reveal">
-        <b>{{skills}}</b>
+        <b class="count" style="--to: {{skills}}"><span>{{skills}}</span></b>
         <p class="kind">skills</p>
         <h3>A procedure per task shape</h3>
         <p>
@@ -306,7 +339,7 @@ node claude/scripts/install.mjs</code></pre>
       </article>
 
       <article class="tile reveal">
-        <b>{{rules}}</b>
+        <b class="count" style="--to: {{rules}}"><span>{{rules}}</span></b>
         <p class="kind">rule files</p>
         <h3>A context budget with a gate behind it</h3>
         <p>
@@ -318,7 +351,7 @@ node claude/scripts/install.mjs</code></pre>
 
       <article class="tile tile--wide reveal">
         <div>
-          <b>{{denyRules}}</b>
+          <b class="count" style="--to: {{denyRules}}"><span>{{denyRules}}</span></b>
           <p class="kind">deny rules</p>
           <h3>Files the model is not allowed to open</h3>
           <p>
@@ -396,10 +429,61 @@ node claude/scripts/install.mjs</code></pre>
 </main>
 
 <footer class="site-foot">
-  <div class="wrap foot">
-    <a class="foot-brand" href="{{enHref}}">{{mark}}<span>Senior Dev Kit</span></a>
-    <p class="foot-credit">Developed with <span class="heart" aria-hidden="true">♥</span><span class="visually-hidden">love</span>
+  <div class="wrap">
+    <section class="foot-cta" aria-labelledby="foot-cta-title">
+      <div class="foot-cta-copy">
+        <h2 id="foot-cta-title">Give your agent a sense of blast radius.</h2>
+        <p>A few lines in Claude Code or Codex, one in Antigravity. MIT licensed, no dependencies, and every guard read-only by design.</p>
+      </div>
+      <div class="cta">
+        <a class="btn btn--primary" href="#install">Install now</a>
+        <a class="btn btn--ghost" href="{{repoUrl}}">Star on GitHub<span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <div class="foot">
+      <div class="foot-main">
+        <a class="foot-brand" href="{{enHref}}">{{mark}}<span>Senior Dev Kit</span></a>
+        <p class="foot-tag">Agents, skills, rules and guardrails that make Claude Code, Codex and Antigravity behave like a senior engineering team.</p>
+        <a class="foot-release" href="{{repoUrl}}/releases"><span class="pulse-dot" aria-hidden="true"></span>v{{version}} · Release notes</a>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="#compare">Side by side</a></li>
+            <li><a href="#how">Mechanics</a></li>
+            <li><a href="#economy">Context economy</a></li>
+            <li><a href="#install">Install</a></li>
+            <li><a href="#inside">Inside</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="{{repoUrl}}#readme">README</a></li>
+            <li><a href="{{repoUrl}}/blob/main/CHANGELOG.md">Changelog</a></li>
+            <li><a href="{{repoUrl}}/releases">Releases</a></li>
+            <li><a href="{{repoUrl}}/blob/main/CONTRIBUTING.md">Contributing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li><a href="{{repoUrl}}">GitHub</a></li>
+            <li><a href="{{repoUrl}}/issues">Issues</a></li>
+            <li><a href="{{repoUrl}}/blob/main/SECURITY.md">Security policy</a></li>
+            <li><a href="{{repoUrl}}/blob/main/LICENSE">MIT License</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="foot-base">
+      <p>© Senior Dev Kit · MIT licensed</p>
+      <p class="foot-credit">Developed with <span class="heart" aria-hidden="true">♥</span><span class="visually-hidden">love</span>
       by <a href="{{authorUrl}}" rel="me">{{owner}}</a></p>
+    </div>
   </div>
 </footer>
 
