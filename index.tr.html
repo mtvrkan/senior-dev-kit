@@ -5,8 +5,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Senior Dev Kit — Claude Code, etki alanını bilerek</title>
-<meta name="description" content="Claude Code yapılandırma kiti: {{agents}} ajan, {{skills}} skill, {{rules}} kural dosyası, {{presets}} stack preset'i. Tehlikeli her şeyde salt okunur korumalar, her iş tipi için yazılı prosedür ve bir script'in denetlediği bağlam bütçesi.">
+<title>Senior Dev Kit — Claude Code, Codex ve Antigravity, etki alanını bilerek</title>
+<meta name="description" content="Claude Code, Codex ve Antigravity için yapılandırma kiti: {{agents}} ajan, {{skills}} skill, {{rules}} kural dosyası, {{presets}} stack preset'i. Tehlikeli her şeyde salt okunur korumalar, her iş tipi için yazılı prosedür ve bir script'in denetlediği bağlam bütçesi.">
 <link rel="canonical" href="{{trUrl}}">
 <link rel="alternate" hreflang="en" href="{{enUrl}}">
 <link rel="alternate" hreflang="tr" href="{{trUrl}}">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Senior Dev Kit">
 <meta property="og:title" content="Senior Dev Kit">
-<meta property="og:description" content="Claude Code'u istekli bir junior yerine kıdemli bir mühendislik ekibi gibi davrandıran ajanlar, skill'ler, kurallar ve korumalar.">
+<meta property="og:description" content="Claude Code, Codex ve Antigravity'yi istekli bir junior yerine kıdemli bir mühendislik ekibi gibi davrandıran ajanlar, skill'ler, kurallar ve korumalar.">
 <meta property="og:url" content="{{trUrl}}">
 <meta property="og:image" content="{{baseUrl}}/{{ogImage}}">
 <meta property="og:image:width" content="{{ogWidth}}">
@@ -67,14 +67,15 @@
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="chip"><span class="pulse-dot" aria-hidden="true"></span> Claude Code yapılandırma kiti · v{{version}}</p>
+        <p class="chip"><span class="pulse-dot" aria-hidden="true"></span> Claude Code · Codex · Antigravity · v{{version}}</p>
         <h1>Modele <em>neyin tehlikeli</em> olduğunu öğret.</h1>
         <p class="lede">
           Kutudan çıktığı hâliyle Claude Code, bir CSS hatasını düzeltmeye giderken auth
           middleware&apos;ini baştan yazar, bir kolonu düşürür ve alakasız üç dosyayı refactor
           eder. Bu kit ona kıdemli bir takım arkadaşında olan, yeni bir modelde olmayan üç şeyi
           verir: projenin kendi düzenini, neyin tehlikeli olduğu fikrini ve yalnızca işin
-          gerektirdiği kadarını okuma disiplinini.
+          gerektirdiği kadarını okuma disiplinini. Claude Code için yazıldı; Codex ve Antigravity için
+          aynı kaynaklardan yerel plugin olarak üretiliyor.
         </p>
         <div class="cta">
           <a class="btn btn--primary" href="#install">Üç satırda kur</a>
@@ -294,13 +295,48 @@
         <p class="note">Node.js 18 veya üzeri, bağımlılık yok.</p>
         <pre><code>git clone {{repoUrl}}.git
 cd senior-dev-kit
-node scripts/install.mjs --dry-run
-node scripts/install.mjs</code></pre>
+node claude/scripts/install.mjs --dry-run
+node claude/scripts/install.mjs</code></pre>
         <p class="note">
           Elindeki hiçbir şey silinmiyor: protokol <code>CLAUDE.md</code> dosyana işaretler
           arasına giriyor, deny kuralları <code>settings.json</code> ile birleştiriliyor ve üzerine
           yazılan her şeyin önce yedeği alınıyor. İki yoldan birini seç, ikisini birden değil.
         </p>
+      </div>
+    </div>
+    <div class="ports reveal">
+      <h3>Codex ve Antigravity'de de çalışıyor</h3>
+      <p class="note">İki plugin de her değişiklikte aynı kaynaklardan üretiliyor ve aynı kontrolden geçiyor.</p>
+      <div class="ports-grid">
+        <figure class="term">
+          <figcaption class="term-bar"><span class="term-dots" aria-hidden="true"><i></i></span> codex — plugin kurulumu</figcaption>
+          <ol class="steps">
+          <li>
+            <code>codex plugin marketplace add {{repoSlug}}</code>
+            <span>Bu depoyu bir Codex marketplace'i olarak tanıtır.</span>
+          </li>
+          <li>
+            <code>codex plugin add senior-dev-kit@senior-dev-kit</code>
+            <span>Skill'leri, kuralları, preset'leri ve deny listesi koruma hook'unu kurar.</span>
+          </li>
+          <li>
+            <code>$kit-setup</code>
+            <span>Yeni bir oturumda, <code>/hooks</code> içinde hook'lara güvendikten sonra: bir
+              Codex plugin'inin taşıyamadığı özel ajanları, komut kurallarını ve protokol bloğunu kurar.</span>
+          </li>
+          </ol>
+        </figure>
+        <figure class="term">
+          <figcaption class="term-bar"><span class="term-dots" aria-hidden="true"><i></i></span> agy — plugin kurulumu</figcaption>
+          <ol class="steps">
+          <li>
+            <code>agy plugin install https://github.com/{{repoSlug}}/tree/main/antigravity</code>
+            <span>Tek komut, klonlama yok. Kurallar, ajanlar, skill'ler ve koruma hook'u
+              plugin'den yükleniyor; aynı komutu yeniden çalıştırmak günceller. Depo kökünü değil,
+              <code>antigravity</code> klasörünü ver.</span>
+          </li>
+          </ol>
+        </figure>
       </div>
     </div>
   </div>
@@ -320,7 +356,7 @@ node scripts/install.mjs</code></pre>
         <h3>Yazma yetkisi olmayan korumalar</h3>
         <p>
           Dördü talimatla değil, araç tanımıyla salt okunur: yapılandırmalarında uzanabilecekleri
-          bir Edit ya da Write aracı yok. Planı çıkarıp dururlar. Kalan üçü uygular.
+          bir Edit ya da Write aracı yok. Planı çıkarıp dururlar. Kalanlar uygular.
         </p>
       </article>
 

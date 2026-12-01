@@ -5,8 +5,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Senior Dev Kit — Claude Code with a sense of blast radius</title>
-<meta name="description" content="A Claude Code configuration kit: {{agents}} agents, {{skills}} skills, {{rules}} rules, {{presets}} stack presets. Read-only guards on anything dangerous, a written procedure per task shape, and a context budget a script enforces.">
+<title>Senior Dev Kit — a sense of blast radius for Claude Code, Codex and Antigravity</title>
+<meta name="description" content="A configuration kit for Claude Code, Codex and Antigravity: {{agents}} agents, {{skills}} skills, {{rules}} rules, {{presets}} stack presets. Read-only guards on anything dangerous, a written procedure per task shape, and a context budget a script enforces.">
 <link rel="canonical" href="{{enUrl}}">
 <link rel="alternate" hreflang="en" href="{{enUrl}}">
 <link rel="alternate" hreflang="tr" href="{{trUrl}}">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Senior Dev Kit">
 <meta property="og:title" content="Senior Dev Kit">
-<meta property="og:description" content="Agents, skills, rules and guardrails that make Claude Code behave like a senior engineering team.">
+<meta property="og:description" content="Agents, skills, rules and guardrails that make Claude Code, Codex and Antigravity behave like a senior engineering team.">
 <meta property="og:url" content="{{enUrl}}">
 <meta property="og:image" content="{{baseUrl}}/{{ogImage}}">
 <meta property="og:image:width" content="{{ogWidth}}">
@@ -67,13 +67,14 @@
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="chip"><span class="pulse-dot" aria-hidden="true"></span> Claude Code configuration kit · v{{version}}</p>
+        <p class="chip"><span class="pulse-dot" aria-hidden="true"></span> Claude Code · Codex · Antigravity · v{{version}}</p>
         <h1>Give the model a sense of <em>blast radius</em>.</h1>
         <p class="lede">
           Out of the box, Claude Code will rewrite your auth middleware, drop a column, and
           refactor three unrelated files on the way to fixing a CSS bug. This kit gives it what a
           senior teammate has and a fresh model does not: your project&apos;s own conventions, an
-          idea of what is dangerous, and the discipline to read only what the task needs.
+          idea of what is dangerous, and the discipline to read only what the task needs. Written for Claude Code, and generated
+          from the same sources as native plugins for Codex and Antigravity.
         </p>
         <div class="cta">
           <a class="btn btn--primary" href="#install">Install in three lines</a>
@@ -290,13 +291,48 @@
         <p class="note">Node.js 18 or newer, no dependencies.</p>
         <pre><code>git clone {{repoUrl}}.git
 cd senior-dev-kit
-node scripts/install.mjs --dry-run
-node scripts/install.mjs</code></pre>
+node claude/scripts/install.mjs --dry-run
+node claude/scripts/install.mjs</code></pre>
         <p class="note">
           Nothing you had is destroyed: the protocol goes into your <code>CLAUDE.md</code> inside
           markers, deny rules are merged into your <code>settings.json</code>, and anything
           overwritten is backed up first. Pick one path, not both.
         </p>
+      </div>
+    </div>
+    <div class="ports reveal">
+      <h3>Also on Codex and Antigravity</h3>
+      <p class="note">Both plugins are generated from the same sources on every change and pass the same gate.</p>
+      <div class="ports-grid">
+        <figure class="term">
+          <figcaption class="term-bar"><span class="term-dots" aria-hidden="true"><i></i></span> codex — plugin install</figcaption>
+          <ol class="steps">
+          <li>
+            <code>codex plugin marketplace add {{repoSlug}}</code>
+            <span>Registers this repository as a Codex marketplace.</span>
+          </li>
+          <li>
+            <code>codex plugin add senior-dev-kit@senior-dev-kit</code>
+            <span>Installs the skills, rules, presets and the deny-list guard hook.</span>
+          </li>
+          <li>
+            <code>$kit-setup</code>
+            <span>In a new session, after trusting the hooks in <code>/hooks</code>: installs the
+              custom agents, command rules and protocol block a Codex plugin cannot carry.</span>
+          </li>
+          </ol>
+        </figure>
+        <figure class="term">
+          <figcaption class="term-bar"><span class="term-dots" aria-hidden="true"><i></i></span> agy — plugin install</figcaption>
+          <ol class="steps">
+          <li>
+            <code>agy plugin install https://github.com/{{repoSlug}}/tree/main/antigravity</code>
+            <span>One command, no clone. Rules, agents, skills and the guard hook all load from
+              the plugin; running it again updates it. Point it at the <code>antigravity</code>
+              folder, not the repository root.</span>
+          </li>
+          </ol>
+        </figure>
       </div>
     </div>
   </div>
@@ -316,7 +352,7 @@ node scripts/install.mjs</code></pre>
         <h3>Guards that cannot write</h3>
         <p>
           Four are read-only by tool grant, not by instruction: there is no Edit or Write tool in
-          their configuration to reach for. They produce a plan and stop. The other three
+          their configuration to reach for. They produce a plan and stop. The rest
           implement.
         </p>
       </article>

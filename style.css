@@ -1117,8 +1117,21 @@ section { position: relative; }
 
 .install-note { margin-top: 24px; max-width: 66ch; }
 
+.ports { margin-top: 56px; }
+.ports h3 { font-size: var(--text-base); }
+.ports > .note { margin-top: 8px; max-width: 66ch; }
+.ports-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 24px;
+  align-items: start;
+}
+.steps span code { display: inline; font-size: inherit; color: var(--color-screen-hi); }
+
 @media (max-width: 900px) {
-  .install { grid-template-columns: minmax(0, 1fr); }
+  .install,
+  .ports-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* --- 04 Bento -------------------------------------------------------------- */
