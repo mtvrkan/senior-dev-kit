@@ -171,7 +171,7 @@ from disk by the test suite. One command:
 npm run check
 ```
 
-Currently: 503/503 tests passing (79 suites). `routing-eval` pins 37 realistic requests against
+Currently: 504/504 tests passing (79 suites). `routing-eval` pins 37 realistic requests against
 the routing table, `check-consistency` re-derives every hand-written number in this file, and
 `check-plugin` verifies the plugin manifests still match the components on disk.
 

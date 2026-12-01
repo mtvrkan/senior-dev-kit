@@ -15,6 +15,12 @@ const HOME = '/home/dev'
 const CWD = '/work/app'
 
 describe('codex guard', () => {
+  it('resolves project-relative patterns after a cd into a protected directory', () => {
+    assert.match(checkCommand('cd node_modules/demo && cat package.json', CWD, data.deny, HOME), /deny rule/)
+    assert.match(checkCommand('cd apps/web && cat .env', CWD, data.deny, HOME), /deny rule/)
+    assert.equal(checkCommand('cd src && cat index.ts', CWD, data.deny, HOME), null)
+  })
+
   it('refuses writes into its own plugin directory', () => {
     const kitRoot = `${HOME}/.codex/plugins/cache/senior-dev-kit/senior-dev-kit/2.0.0`
     const shell = command => decide({ tool_name: 'shell', tool_input: { command }, cwd: CWD }, data, kitRoot, HOME)

@@ -2,7 +2,7 @@
   "name": "senior-dev-kit",
   "displayName": "Senior Dev Kit",
   "description": "Guard agents, auto-triggered skills and path-scoped rules that make Antigravity behave like a senior engineering team.",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Use /codebase-overview to map this project",

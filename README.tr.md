@@ -171,7 +171,7 @@ türetilir. Tek komut:
 npm run check
 ```
 
-Şu an: 503/503 test geçiyor (79 suites). `routing-eval` yönlendirme tablosunu 37 gerçekçi isteği
+Şu an: 504/504 test geçiyor (79 suites). `routing-eval` yönlendirme tablosunu 37 gerçekçi isteği
 ile sabitler, `check-consistency` bu dosyadaki elle yazılmış her sayıyı yeniden türetir,
 `check-plugin` ise plugin manifestlerinin diskteki bileşenlerle hâlâ eşleştiğini doğrular.
 

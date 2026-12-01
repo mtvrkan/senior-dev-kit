@@ -236,6 +236,13 @@ export function patchPaths(patch) {
   return paths
 }
 
+// After a `cd` the token resolves against the directory it moved to, but the project-relative
+// patterns (`./**/node_modules/**`) are anchored at the session's directory, so the relative form
+// is taken from there; `cd node_modules/x && cat package.json` otherwise matched nothing.
+function projectForms(token, here, cwd, home) {
+  return pathForms(pathForms(token, here, home).absolute, cwd, home)
+}
+
 export function checkCommand(command, cwd, data, home = homedir(), caseInsensitive = CASE_INSENSITIVE_FS) {
   const forms = commandForms(command)
   for (const pattern of data.commands) {
@@ -262,7 +269,7 @@ export function checkCommand(command, cwd, data, home = homedir(), caseInsensiti
     if (verb === 'eval') nested.push(rest.join(' '))
     for (const token of reads) {
       for (const candidate of expandGlob(token, here, home)) {
-        const hit = matchPath(read, pathForms(candidate, here, home))
+        const hit = matchPath(read, projectForms(candidate, here, cwd, home))
         if (hit) return `reading \`${token}\` is blocked by the kit's deny rule \`${hit}\` (credentials, lockfiles and build output are never read).`
       }
     }
@@ -270,7 +277,7 @@ export function checkCommand(command, cwd, data, home = homedir(), caseInsensiti
     if (WRITE_VERBS.has(verb)) writes.push(...pathTokens(rest))
     for (const token of writes) {
       for (const candidate of expandGlob(token, here, home)) {
-        const hit = matchPath(edit, pathForms(candidate, here, home))
+        const hit = matchPath(edit, projectForms(candidate, here, cwd, home))
         if (hit) return `writing \`${token}\` is blocked by the kit's deny rule \`${hit}\`.`
       }
     }

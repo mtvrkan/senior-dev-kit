@@ -1,6 +1,6 @@
 {
   "name": "senior-dev-kit",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Agents, skills, rules and guardrails that make Claude Code, Codex and Antigravity behave like a senior engineering team. Installed as a plugin in each, or copied into ~/.claude.",
   "type": "module",
   "private": true,

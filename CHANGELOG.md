@@ -6,6 +6,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this p
 
 ## [Unreleased]
 
+## [2.0.1] — 2026-12-01
+
+### Security
+
+- The Codex and Antigravity guards resolve a path after `cd` against the session's directory, so
+  `cd node_modules/x && cat package.json` or `cd apps/web && cat .env` is denied like the direct
+  read; found by running the installed Codex guard live. [2026-12-01]
+
 ## [2.0.0] — 2026-12-01
 
 ### Added
