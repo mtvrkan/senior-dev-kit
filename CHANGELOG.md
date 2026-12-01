@@ -8,6 +8,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this p
 
 ### Changed
 
+- Dependabot opens at most one grouped devDependency PR a month and no longer proposes GitHub
+  Actions bumps, which are maintained by hand; security alerts and security updates are on. [2026-12-01]
 - Dev dependency markdownlint 0.41.1 → 0.42.2; the docs lint clean under it. [2026-12-01]
 - The landing page covers Codex and Antigravity: install steps for both, the corrected manual
   install path, and an agent description that no longer miscounts the implementers; both
