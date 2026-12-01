@@ -70,12 +70,12 @@
         <p class="chip"><span class="pulse-dot" aria-hidden="true"></span> Claude Code · Codex · Antigravity · v{{version}}</p>
         <h1>Yapay zekâ ajanını <em>kıdemli bir ekibe</em> dönüştür.</h1>
         <p class="lede">
-          Kutudan çıktığı hâliyle bir kodlama ajanı hevesli bir junior gibi çalışır: projenin
-          düzenini tahmin eder, her işi doğaçlar ve eline ne geçerse düzenler. Bu kit ona kıdemli bir
-          ekibin çalışma biçimini verir: projenin kendi düzenini, her iş tipi için yazılı bir
-          prosedürü, riskli her iş için salt okunur bir guard&apos;ı ve yalnızca işin gerektirdiği
-          kadarını okuma disiplinini. Claude Code için yazıldı; Codex ve Antigravity için aynı
-          kaynaklardan yerel plugin olarak üretiliyor.
+          Kurulduğu hâliyle bir kodlama ajanı hevesli bir junior gibi çalışır: projenin düzenini
+          tahmin eder, her işi doğaçlar ve önüne çıkan her dosyayı değiştirir. Bu kit ona kıdemli
+          bir ekibin çalışma biçimini kazandırır: projenin kendi düzenini, her iş türü için yazılı
+          bir prosedürü, riskli her iş için salt okunur bir guard&apos;ı ve işin gerektirdiğinden
+          fazlasını okumama disiplinini. Claude Code için yazıldı; Codex ve Antigravity sürümleri
+          aynı kaynaktan yerel plugin olarak üretiliyor.
         </p>
         <div class="cta">
           <a class="btn btn--primary" href="#install">Üç satırda kur</a>
@@ -107,8 +107,8 @@
       <p class="eyebrow">01 — Yan yana</p>
       <h2>Aynı cümle. Tamamen farklı iki sonuç.</h2>
       <p class="lede">
-        Claude Code'a yazılan tek bir satır: <em>users tablosuna kolon ekle</em>. Anahtarı çevir,
-        kitin bundan sonrasını nasıl değiştirdiğini gör.
+        Claude Code&apos;a tek satırlık bir istek: <em>users tablosuna kolon ekle</em>. Anahtarı
+        çevir, kitin sonrasında olanları nasıl değiştirdiğini gör.
       </p>
     </div>
 
@@ -141,8 +141,8 @@
       </div>
 
       <p class="note compare-note">
-        Koruma, talimatla değil araç tanımıyla salt okunur — yapılandırmasında uzanabileceği bir
-        Edit ya da Write aracı yok. Kendini tutması rica edilmiyor; eli yok.
+        Korumayı salt okunur yapan şey bir talimat değil, araç tanımı: yapılandırmasında Edit ya
+        da Write aracı hiç yok. Ondan kendini tutması rica edilmiyor; zaten yazacak eli yok.
       </p>
     </div>
   </div>
@@ -170,8 +170,8 @@
       <p class="eyebrow">03 — Bağlam ekonomisi</p>
       <h2>Yalnızca işin dokunduğu kadarını ödüyorsun.</h2>
       <p class="lede">
-        Bir yapılandırma kiti, göndereceğin her prompt&apos;tan alınan sabit bir vergidir. Bunun
-        miktarı ölçülü, tavanı belli ve büyük kısmı hiç yüklenmiyor.
+        Her yapılandırma kiti, gönderdiğin her prompt&apos;tan sabit bir vergi keser. Bu kitte o
+        vergi ölçülü ve tavanı belli; kitin büyük kısmı ise hiç yüklenmiyor.
       </p>
     </div>
 
@@ -187,11 +187,11 @@
             <p class="econ-scale"><span>{{alwaysLoadedLines}} yüklü</span><span>toplam {{totalRuleLines}} satır</span></p>
           </div>
           <div class="econ-bar">
-            <p class="econ-bar-head"><span>Sürekli yüklenen bütçe</span><b>{{alwaysLoadedLines}} / {{combinedBudget}}</b></p>
+            <p class="econ-bar-head"><span>Her turda yüklenenlerin bütçesi</span><b>{{alwaysLoadedLines}} / {{combinedBudget}}</b></p>
             <div class="meter meter--budget" role="img" aria-label="{{combinedBudget}} satırlık tavanın {{alwaysLoadedLines}} satırı kullanımda">
               <span class="meter-fill" style="width: calc({{alwaysLoadedLines}} / {{combinedBudget}} * 100%)"></span>
             </div>
-            <p class="econ-scale"><span>bir betik denetliyor, tavsiye değil</span><span>tavan {{combinedBudget}}</span></p>
+            <p class="econ-scale"><span>tavsiye değil, bir script denetliyor</span><span>tavan {{combinedBudget}}</span></p>
           </div>
         </div>
         <ul class="econ-grid">
@@ -206,9 +206,9 @@
         <li class="econ-card econ-card--path">
           <span class="econ-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m10 12 2 2 4-4"/></svg></span>
           <div class="econ-card-body">
-            <p class="econ-kind">Yola bağlı<span class="econ-pill">eşleşince</span></p>
+            <p class="econ-kind">Dosya yoluna göre<span class="econ-pill">eşleşince</span></p>
             <p class="econ-value">{{pathScopedRules}} kural dosyası</p>
-            <p class="econ-desc">Her biri yalnızca dokunduğun dosya glob&apos;una uyduğunda yüklenir — Flutter projesi REST kurallarını ödemez.</p>
+            <p class="econ-desc">Her biri yalnızca dokunduğun dosya kendi glob&apos;una uyduğunda yüklenir; bir Flutter projesi REST kurallarının yükünü taşımaz.</p>
           </div>
         </li>
         <li class="econ-card econ-card--demand">
@@ -216,7 +216,7 @@
           <div class="econ-card-body">
             <p class="econ-kind">İstek üzerine<span class="econ-pill">istenince</span></p>
             <p class="econ-value">{{agentDocs}} referans doküman</p>
-            <p class="econ-desc">Yalnızca bir beceri istediğinde okunur — önceden yüklenmez.</p>
+            <p class="econ-desc">Yalnızca bir skill ihtiyaç duyduğunda okunur, önceden yüklenmez.</p>
           </div>
         </li>
         </ul>
@@ -257,7 +257,7 @@
           </li>
           <li>
             <code>/kit-setup</code>
-            <span>Bir plugin'in yazamadığı yola göre kuralları ve izin kurallarını yazar. Ne yapacağını gösterir, onay bekler, dokunduğu her şeyi yedekler.</span>
+            <span>Plugin&apos;in kendi başına kuramadığı, dosya yoluna göre yüklenen kuralları ve izin kurallarını kurar. Önce ne yapacağını gösterir, onayını bekler ve dokunduğu her dosyayı yedekler.</span>
           </li>
           </ol>
         </figure>
@@ -278,11 +278,11 @@
           </li>
           <li>
             <code>$kit-setup</code>
-            <span>Yeni bir oturumda, <code>/hooks</code> içinde hook'lara güvendikten sonra: plugin'in taşıyamadığı ajanları, komut kurallarını ve protokolü ekler.</span>
+            <span>Yeni bir oturumda, <code>/hooks</code> ekranında hook&apos;ları onayladıktan sonra çalıştır. Plugin&apos;in taşıyamadığı ajanları, komut kurallarını ve protokolü ekler.</span>
           </li>
           </ol>
         </figure>
-        <p class="note install-note">Güncellemek için: <code>codex plugin marketplace upgrade senior-dev-kit</code>, ardından <code>plugin add</code> satırı yeniden.</p>
+        <p class="note install-note">Güncellemek için: <code>codex plugin marketplace upgrade senior-dev-kit</code>, ardından <code>plugin add</code> satırını yeniden çalıştır.</p>
       </div>
 
       <div class="tool tool--agy">
@@ -304,7 +304,7 @@
 cd senior-dev-kit
 node claude/scripts/install.mjs --dry-run
 node claude/scripts/install.mjs</code></pre>
-        <p class="note">Node.js 18 veya üzeri, bağımlılık yok. Protokol <code>CLAUDE.md</code> dosyana işaretler arasına girer, deny kuralları <code>settings.json</code> ile birleştirilir, üzerine yazılan her şey önce yedeklenir. İki yoldan birini seç, ikisini birden değil.</p>
+        <p class="note">Node.js 18 veya üzeri, bağımlılık yok. Protokol, <code>CLAUDE.md</code> dosyana işaretli bir blok olarak eklenir; deny kuralları <code>settings.json</code> dosyanla birleştirilir; üzerine yazılacak her dosya önce yedeklenir. İki yoldan yalnızca birini seç.</p>
       </details>
     </div>
   </div>
@@ -323,8 +323,8 @@ node claude/scripts/install.mjs</code></pre>
         <p class="kind">ajan</p>
         <h3>Yazma yetkisi olmayan korumalar</h3>
         <p>
-          Dördü talimatla değil, araç tanımıyla salt okunur: yapılandırmalarında uzanabilecekleri
-          bir Edit ya da Write aracı yok. Planı çıkarıp dururlar. Kalanlar uygular.
+          Dördünü salt okunur yapan şey bir talimat değil, araç tanımları: Edit ya da Write
+          araçları hiç yok. Planı çıkarır ve dururlar; uygulamayı diğerleri yapar.
         </p>
       </article>
 
@@ -333,20 +333,20 @@ node claude/scripts/install.mjs</code></pre>
         <p class="kind">skill</p>
         <h3>Her iş tipi için bir prosedür</h3>
         <p>
-          Hata düzelt, sayfa ekle, migration incele, sürüm kapısını geç — her biri, modelin
-          doğaçlama yapmak yerine izlediği yazılı bir disiplin. Çoğu işin şekline göre tetiklenir;
-          birkaçı tasarım gereği yalnızca elle çağrılır.
+          Hata düzeltmek, sayfa eklemek, migration incelemek, sürümü kapıdan geçirmek: model her
+          biri için doğaçlama yapmak yerine yazılı bir yöntemi izler. Çoğu, işin türüne göre
+          kendiliğinden devreye girer; birkaçı bilerek yalnızca elle çağrılıyor.
         </p>
       </article>
 
       <article class="tile reveal">
         <b class="count" style="--to: {{rules}}"><span>{{rules}}</span></b>
         <p class="kind">kural dosyası</p>
-        <h3>Arkasında kapı olan bir bağlam bütçesi</h3>
+        <h3>Bir script&apos;in koruduğu bağlam bütçesi</h3>
         <p>
-          Her turda üç dosya yükleniyor, bir script'in denetlediği ortak satır sınırının altında.
-          Gerisi dosya yolu eşleşmesiyle geliyor; {{agentDocs}} referans doküman ise ancak bir
-          skill ihtiyaç duyduğunda açılıyor.
+          Her turda yalnızca üç dosya yükleniyor ve toplam satır sayıları, bir script&apos;in
+          denetlediği sınırı aşamıyor. Gerisi ancak dosya yolu eşleşince geliyor; {{agentDocs}}
+          referans doküman da ancak bir skill ihtiyaç duyduğunda açılıyor.
         </p>
       </article>
 
@@ -356,8 +356,8 @@ node claude/scripts/install.mjs</code></pre>
           <p class="kind">deny kuralı</p>
           <h3>Modelin açmasına izin verilmeyen dosyalar</h3>
           <p>
-            Kibarca rica eden bir prompt değil — araç çalışmadan önce harness'ın uyguladığı izin
-            kuralları. Yani bir secret, bağlam penceresine en baştan hiç girmiyor.
+            Bunlar kibarca rica eden bir prompt değil; harness&apos;ın araç daha çalışmadan
+            uyguladığı izin kuralları. Bu yüzden bir secret bağlam penceresine hiç giremiyor.
           </p>
         </div>
         <div class="denylist" aria-label="Engellenen yollardan örnekler">
@@ -379,7 +379,7 @@ node claude/scripts/install.mjs</code></pre>
 
 <section class="presets" aria-label="Stack preset'leri">
   <div class="wrap">
-    <p class="eyebrow">{{presets}} stack preset'i · her stack için ev kuralları</p>
+    <p class="eyebrow">{{presets}} stack preset'i · her stack&apos;e kendi kuralları</p>
     <p class="visually-hidden">Gelen stack preset&apos;leri: {{presetList}}.</p>
   </div>
   <div class="preset-rail" aria-hidden="true">
@@ -393,24 +393,24 @@ node claude/scripts/install.mjs</code></pre>
       <p class="eyebrow">06 — Doğrulama</p>
       <h2>Bu sayfadaki hiçbir sayı elle yazılmadı.</h2>
       <p class="lede">
-        Bir yapılandırma kiti sessizce çürür. Bir kural dosyası, başka bir kuralın emekli ettiği
-        aracı önermeye başladığında ya da bir README altı commit önce doğru olmaktan çıkmış bir
-        sayı iddia ettiğinde hiçbir şey çökmez.
+        Yapılandırma kitleri sessizce bozulur. Bir kural dosyası, başka bir kuralın çoktan
+        bıraktığı bir aracı önermeye başladığında ya da README altı commit önce geçerliliğini
+        yitirmiş bir sayıyı hâlâ yazdığında hiçbir şey hata vermez.
       </p>
     </div>
 
     <div class="gate">
       <div class="gate-copy reveal">
         <p>
-          Bu yüzden depo, bir test paketinin normalde denetleyemediğini denetliyor: bu sayfadaki her
-          sayı diskten yeniden türetiliyor, her zaman yüklenen dosyaların satır bütçesi sabitleniyor,
-          her kuralın glob'ları iddia ettiği klasör yapılarına karşı sınanıyor ve kitin kendi
-          örnekleri çevresindeki metne göre puanlanıyor.
+          Bu yüzden depo, sıradan bir test paketinin yakalayamayacağı şeyleri denetliyor: bu
+          sayfadaki her sayı diskten yeniden hesaplanıyor, her oturumda yüklenen dosyaların satır
+          bütçesi sabit tutuluyor, her kuralın glob&apos;ları hedeflediği klasör yapılarında
+          sınanıyor ve kitin kendi örnekleri, çevrelerindeki metinle tutarlı mı diye puanlanıyor.
         </p>
         <p class="note">
-          Bulgular kök nedenden kapatılıyor ve kapatan kontrol yazıya dökülüyor; böylece aynı sınıf
-          fark edilmeden geri gelemiyor. Yöntemin tamamı bu. Sağdaki adım listesi bile, yanına elle
-          kopyalanmak yerine kapıyı çalıştıran dosyadan okunuyor.
+          Her bulgu kök nedeninde çözülüyor ve onu yakalayan kontrol kalıcı olarak ekleniyor;
+          böylece aynı türden bir hata fark edilmeden geri dönemiyor. Yöntemin tamamı bu. Sağdaki
+          adım listesi bile elle kopyalanmıyor, kapıyı çalıştıran dosyadan okunuyor.
         </p>
         <div class="cta">
           <a class="btn btn--ghost" href="{{repoUrl}}/blob/main/README.tr.md">Türkçe README<span class="arr" aria-hidden="true">→</span></a>
@@ -445,7 +445,7 @@ node claude/scripts/install.mjs</code></pre>
     <div class="foot">
       <div class="foot-main">
         <a class="foot-brand" href="{{trHref}}">{{mark}}<span>Senior Dev Kit</span></a>
-        <p class="foot-tag">Claude Code, Codex ve Antigravity'yi kıdemli bir mühendislik ekibi gibi çalıştıran ajanlar, beceriler, kurallar ve korkuluklar.</p>
+        <p class="foot-tag">Claude Code, Codex ve Antigravity'yi kıdemli bir mühendislik ekibi gibi çalıştıran ajanlar, skill&apos;ler, kurallar ve korumalar.</p>
         <a class="foot-release" href="{{repoUrl}}/releases"><span class="pulse-dot" aria-hidden="true"></span>v{{version}} · Sürüm notları</a>
       </div>
       <nav class="foot-cols" aria-label="Alt bilgi">
