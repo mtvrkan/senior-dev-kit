@@ -175,7 +175,7 @@ const jsonLd = JSON.stringify({
       '@id': `${siteOrigin}/#kit`,
       name: 'Senior Dev Kit',
       description:
-        'A Claude Code configuration kit: read-only guard agents, a written procedure per task shape, path-scoped rules under an enforced context budget, stack presets, and permission rules the harness applies before a tool runs.',
+        'A configuration kit for Claude Code, with native plugins for Codex and Antigravity generated from the same sources: read-only guard agents, a written procedure per task shape, path-scoped rules under an enforced context budget, stack presets, and permission rules the harness applies before a tool runs.',
       url: `${siteOrigin}/`,
       isPartOf: { '@id': `${siteOrigin}/#website` },
       codeRepository: `https://github.com/${slug}`,

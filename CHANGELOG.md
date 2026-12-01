@@ -6,6 +6,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this p
 
 ## [Unreleased]
 
+### Changed
+
+- The landing page covers Codex and Antigravity: install steps for both, the corrected manual
+  install path, and an agent description that no longer miscounts the implementers; both
+  READMEs open the install section with a one-table summary per tool. [2026-12-01]
+
 ## [2.0.1] — 2026-12-01
 
 ### Security

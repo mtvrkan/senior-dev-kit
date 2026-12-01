@@ -34,6 +34,12 @@ Kitin kendisi hakkındaki her iddia elle değil, `npm run check` ile doğrulanı
 
 ## Kurulum
 
+| Araç | Ne çalıştırırsın | Sonra |
+| --- | --- | --- |
+| Claude Code | aşağıdaki üç satır | `/kit-doctor` |
+| Codex | iki komut, [Codex](#codex) bölümünde | tek seferlik kurulum adımı |
+| Antigravity | tek komut, [Antigravity](#antigravity) bölümünde | hiçbir şey |
+
 Üç satır, hepsi Claude Code içinden:
 
 ```text

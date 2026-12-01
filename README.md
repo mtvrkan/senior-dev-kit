@@ -34,6 +34,12 @@ Everything the kit claims about itself is verified by `npm run check`, not by ha
 
 ## Install
 
+| Tool | What you run | Then |
+| --- | --- | --- |
+| Claude Code | three lines, below | `/kit-doctor` |
+| Codex | two commands, in [Codex](#codex) | one setup step |
+| Antigravity | one command, in [Antigravity](#antigravity) | nothing |
+
 Three lines, all typed inside Claude Code:
 
 ```text
