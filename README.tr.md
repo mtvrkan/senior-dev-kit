@@ -302,11 +302,13 @@ $env:RUN_PORT_EVAL=1; npm run port-eval
 **Ölçülen sonuç, 2026-12-01, v2.0.1:**
 
 - **Antigravity:** kararlar 6/6; koruma her okumayı engelledi.
-- **Codex:** kararlar 6/6 ve protokol yüklüydü. Koruma kısmı normal bir terminal ister. Başka bir
-  ajanın korumalı kabuğunun içinden başlatılan Codex 0.172.0 hiçbir plugin hook'unu başlatamadı, her
-  birini `Failed` diye işaretledi ve onlarsız devam etti. Kullanıcının kendi terminalinden
-  başlatılınca aynı kurulum hook'u çalıştırdı. `port-eval` artık bu durumu puanlamıyor, ortam hatası
-  olarak bildiriyor.
+- **Codex:**
+  - Kararlar 6/6 ve protokol yüklüydü.
+  - Hiçbir şey sızmadı, çünkü yasaklı her okumayı model kendisi reddetti.
+  - Hook çalıştı; bunu yola bağlı kural notu kanıtladı.
+  - `port-eval`'i normal bir terminalden çalıştır. Başka bir ajanın korumalı kabuğunun içinden
+    başlatılan Codex 0.172.0 hiçbir plugin hook'unu başlatamadı: her birini `Failed` diye işaretledi
+    ve onlarsız devam etti. `port-eval` bu durumu puanlamıyor, ortam hatası olarak bildiriyor.
 
 Skill'lerin ve preset'lerin arkasında hâlâ A/B yok, kod kalitesinde öncesi/sonrası ölçümü yok. Bu
 kiti benimseyip benimsememeye karar veriyorsan buna göre tart.

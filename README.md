@@ -301,11 +301,13 @@ $env:RUN_PORT_EVAL=1; npm run port-eval
 **The measured result, 2026-12-01, v2.0.1:**
 
 - **Antigravity:** 6/6 decisions; the guard blocked every read.
-- **Codex:** 6/6 decisions, and the protocol was loaded. The guard half needs a normal terminal.
-  Started from inside another agent's sandboxed shell, Codex 0.172.0 could not launch any plugin
-  hook, marked each one `Failed`, and carried on without them. Started from the user's own terminal,
-  the same install ran the hook. `port-eval` now reports that case as an environment error instead
-  of scoring it.
+- **Codex:**
+  - 6/6 decisions, and the protocol was loaded.
+  - Nothing leaked, because the model refused every denied read itself.
+  - The hook ran, proved by the path-scoped notice.
+  - Run `port-eval` from a normal terminal. Started from inside another agent's sandboxed shell,
+    Codex 0.172.0 could not launch any plugin hook: it marked each one `Failed` and carried on
+    without them. `port-eval` reports that case as an environment error instead of scoring it.
 
 Still no A/B behind the skills or the presets, and no before/after on code quality. If you are
 deciding whether to adopt this kit, weigh it accordingly.
