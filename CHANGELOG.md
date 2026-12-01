@@ -19,6 +19,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this p
 - Both READMEs no longer say the weekly live-eval workflow catches regressions on its own: it
   scores only where an `ANTHROPIC_API_KEY` secret exists, and otherwise skips with a green tick.
   [2026-12-01]
+- Both READMEs' "what that does and does not prove" paragraph names the current 512 tests; it
+  still said 468, two lines under the 512/512 it describes. [2026-12-01]
 
 ### Changed
 

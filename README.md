@@ -214,7 +214,7 @@ Currently: 512/512 tests passing (80 suites). `routing-eval` pins 37 realistic r
 the routing table, `check-consistency` re-derives every hand-written number in this file, and
 `check-plugin` verifies the plugin manifests still match the components on disk.
 
-**What that does and does not prove.** Be clear-eyed about it: those 468 tests are *internal
+**What that does and does not prove.** Be clear-eyed about it: those 512 tests are *internal
 consistency* tests. They prove the documentation matches the files on disk — that no count is
 stale, no path is dead, no rule is claimed in one place and missing in another. **They do not
 measure whether the kit improves the model's output.** Nothing that ships green in CI does.
