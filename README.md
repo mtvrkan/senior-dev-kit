@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://senior.mtvrkan.com/"><img src="https://senior.mtvrkan.com/og.png" alt="Senior Dev Kit — turn your AI coding agent into a senior engineering team" width="100%"></a>
+  <a href="https://senior.mtvrkan.com/"><img src="https://senior.mtvrkan.com/og.png?v=2.0.1" alt="Senior Dev Kit — turn your AI coding agent into a senior engineering team" width="100%"></a>
 </p>
 
 <h1 align="center">Senior Dev Kit</h1>

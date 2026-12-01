@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://senior.mtvrkan.com/tr.html"><img src="https://senior.mtvrkan.com/og.tr.png" alt="Senior Dev Kit — yapay zekâ ajanını kıdemli bir mühendislik ekibine dönüştür" width="100%"></a>
+  <a href="https://senior.mtvrkan.com/tr.html"><img src="https://senior.mtvrkan.com/og.tr.png?v=2.0.1" alt="Senior Dev Kit — yapay zekâ ajanını kıdemli bir mühendislik ekibine dönüştür" width="100%"></a>
 </p>
 
 <h1 align="center">Senior Dev Kit</h1>
