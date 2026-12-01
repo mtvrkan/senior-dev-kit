@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senior Dev Kit — a senior engineering team for Claude Code, Codex and Antigravity</title>
+<meta name="description" content="A configuration kit for Claude Code, Codex and Antigravity: 8 agents, 30 skills, 12 rules, 28 stack presets. Read-only guards on anything dangerous, a written procedure per task shape, and a context budget a script enforces.">
+<link rel="canonical" href="https://senior.mtvrkan.com/">
+<link rel="alternate" hreflang="en" href="https://senior.mtvrkan.com/">
+<link rel="alternate" hreflang="tr" href="https://senior.mtvrkan.com/tr">
+<link rel="alternate" hreflang="x-default" href="https://senior.mtvrkan.com/">
+<link rel="icon" href="favicon.ico" sizes="32x32 48x48 96x96">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="mask-icon" href="favicon.svg" color="#D97757">
+<meta name="theme-color" content="#07080d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef0f5" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Senior Dev Kit">
+<meta property="og:title" content="Senior Dev Kit">
+<meta property="og:description" content="Agents, skills, rules and guardrails that make Claude Code, Codex and Antigravity behave like a senior engineering team.">
+<meta property="og:url" content="https://senior.mtvrkan.com/">
+<meta property="og:image" content="https://senior.mtvrkan.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Senior Dev Kit — turn your AI coding agent into a senior engineering team">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://senior.mtvrkan.com/og.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="author" content="Mehmet Türkan">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://senior.mtvrkan.com/#website","name":"Senior Dev Kit","alternateName":"senior-dev-kit","url":"https://senior.mtvrkan.com/","inLanguage":["en","tr"],"author":{"@type":"Person","@id":"https://mtvrkan.com#person","name":"Mehmet Türkan","url":"https://mtvrkan.com"},"publisher":{"@type":"Person","@id":"https://mtvrkan.com#person","name":"Mehmet Türkan","url":"https://mtvrkan.com"}},{"@type":"SoftwareSourceCode","@id":"https://senior.mtvrkan.com/#kit","name":"Senior Dev Kit","description":"A configuration kit for Claude Code, with native plugins for Codex and Antigravity generated from the same sources: read-only guard agents, a written procedure per task shape, path-scoped rules under an enforced context budget, stack presets, and permission rules the harness applies before a tool runs.","url":"https://senior.mtvrkan.com/","isPartOf":{"@id":"https://senior.mtvrkan.com/#website"},"codeRepository":"https://github.com/mtvrkan/senior-dev-kit","programmingLanguage":"TypeScript","runtimePlatform":"Node.js","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","license":"https://opensource.org/licenses/MIT","version":"2.0.1","inLanguage":["en","tr"],"isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://mtvrkan.com#person","name":"Mehmet Türkan","url":"https://mtvrkan.com"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<span id="top" tabindex="-1"></span>
+
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="brand" href="/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Senior Dev Kit">
+  <rect width="32" height="32" rx="9" fill="#D97757"/>
+  <path d="M13 9 L7.5 16 L13 23" fill="none" stroke="#20140F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="21" cy="16" r="2.75" fill="#20140F"/>
+</svg><span>Senior Dev Kit</span></a>
+    <nav aria-label="Primary">
+      <a href="#compare">Side by side</a>
+      <a href="#how">Mechanics</a>
+      <a href="#install">Install</a>
+      <a href="#inside">Inside</a>
+    </nav>
+    <div class="bar-end">
+      <div class="langs" role="group" aria-label="Language">
+        <span class="is-current" aria-current="true">EN</span>
+        <a href="/tr" hreflang="tr" lang="tr">TR</a>
+      </div>
+      <a class="head-gh" href="https://github.com/mtvrkan/senior-dev-kit" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a class="head-cta" href="#install">Install</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="chip"><span class="pulse-dot" aria-hidden="true"></span> Claude Code · Codex · Antigravity · v2.0.1</p>
+        <h1>Turn your AI coding agent into a <em>senior engineering team</em>.</h1>
+        <p class="lede">
+          Out of the box, a coding agent works like an eager junior: it guesses your conventions,
+          improvises every task, and edits whatever is in reach. This kit gives it the way a senior
+          team works: your project&apos;s own conventions, a written procedure for each kind of task,
+          a read-only guard for anything risky, and the discipline to read only what the task
+          needs. Written for Claude Code, and generated from the same sources as native plugins for
+          Codex and Antigravity.
+        </p>
+        <div class="cta">
+          <a class="btn btn--primary" href="#install">Install in three lines</a>
+          <a class="btn btn--ghost" href="https://github.com/mtvrkan/senior-dev-kit">Read the source<span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <ul class="trust" aria-label="At a glance"><li>MIT licensed</li><li>No dependencies</li><li>Node.js 18+</li><li>16-step release gate</li></ul>
+      </div>
+
+      <figure class="term term--hero">
+        <figcaption class="term-bar"><span class="term-dots" aria-hidden="true"><i></i></span> claude — with senior-dev-kit</figcaption>
+        <pre class="term-body"><code><span class="ln">$ claude</span><span class="ln pr">add a column to the users table</span><span class="ln sp"> </span><span class="ln guard">◆ tier 3 — database schema · routed to db-guard</span><span class="ln dim">  read-only. nothing has been written.</span><span class="ln sp"> </span><span class="ln">  PLAN</span><span class="ln">  1  ALTER TABLE users ADD COLUMN plan text NULL</span><span class="ln">  2  backfill in batches, no table lock</span><span class="ln">  3  rollback: DROP COLUMN plan</span><span class="ln sp"> </span><span class="ln ok">  awaiting your approval<span class="caret" aria-hidden="true"></span></span></code></pre>
+      </figure>
+    </div>
+
+    <dl class="rail">
+      <div><dt>Agents</dt><dd class="count" style="--to: 8"><span>8</span></dd></div>
+      <div><dt>Skills</dt><dd class="count" style="--to: 30"><span>30</span></dd></div>
+      <div><dt>Rule files</dt><dd class="count" style="--to: 12"><span>12</span></dd></div>
+      <div><dt>Presets</dt><dd class="count" style="--to: 28"><span>28</span></dd></div>
+      <div><dt>Reference docs</dt><dd class="count" style="--to: 18"><span>18</span></dd></div>
+      <div><dt>Deny rules</dt><dd class="count" style="--to: 475"><span>475</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="compare" class="band">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">01 — Side by side</p>
+      <h2>Same sentence. Two completely different outcomes.</h2>
+      <p class="lede">
+        One line typed into Claude Code: <em>add a column to the users table</em>. Flip the switch
+        to see what the kit changes about everything that comes after it.
+      </p>
+    </div>
+
+    <div class="compare">
+      <input class="visually-hidden" type="radio" name="cmp" id="cmp-off" checked>
+      <input class="visually-hidden" type="radio" name="cmp" id="cmp-on">
+
+      <div class="seg" role="group" aria-label="Compare with and without the kit">
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <label for="cmp-off"><span class="dot" aria-hidden="true"></span> Stock Claude Code</label>
+        <label for="cmp-on"><span class="dot" aria-hidden="true"></span> With the kit</label>
+      </div>
+
+      <div class="panes">
+        <figure class="term pane pane--off">
+          <figcaption class="term-bar"><span class="term-dots" aria-hidden="true"><i></i></span> stock</figcaption>
+          <pre class="term-body"><code><span class="ln pr">add a column to the users table</span><span class="ln sp"> </span><span class="ln">● Edit  prisma/schema.prisma</span><span class="ln">● Edit  src/types/user.ts</span><span class="ln">● Bash  npx prisma migrate dev --name add_plan</span><span class="ln sp"> </span><span class="ln bad">  Drop and recreate `users`? … applied</span><span class="ln bad">  47 rows lost</span><span class="ln sp"> </span><span class="ln">Done! I added the column and updated the types.</span></code></pre>
+        </figure>
+
+        <figure class="term pane pane--on">
+          <figcaption class="term-bar"><span class="term-dots" aria-hidden="true"><i></i></span> senior-dev-kit</figcaption>
+          <pre class="term-body"><code><span class="ln pr">add a column to the users table</span><span class="ln sp"> </span><span class="ln guard">◆ tier 3 — DB schema · ESCALATE TO: db-guard</span><span class="ln dim">  db-guard holds no Edit or Write tool.</span><span class="ln sp"> </span><span class="ln">  PLAN — additive, zero-downtime</span><span class="ln">  1  ADD COLUMN plan text NULL      (no lock)</span><span class="ln">  2  backfill in batches of 1000</span><span class="ln">  3  rollback: DROP COLUMN plan</span><span class="ln sp"> </span><span class="ln ok">  awaiting your approval<span class="caret" aria-hidden="true"></span></span></code></pre>
+        </figure>
+      </div>
+
+      <div class="score">
+        <div><b class="v-off">3</b><b class="v-on">0</b><span>files written</span></div>
+        <div><b class="v-off">0</b><b class="v-on">1</b><span>plans shown</span></div>
+        <div><b class="v-off">0</b><b class="v-on">1</b><span>approvals asked</span></div>
+      </div>
+
+      <p class="note compare-note">
+        The guard is read-only by tool grant, not by instruction — there is no Edit or Write tool
+        in its configuration to reach for. It is not being asked nicely to hold back.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="band">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">02 — Mechanics</p>
+      <h2>Four things happen on every task.</h2>
+      <p class="lede">
+        You trigger none of them. Describe the work in plain language; the routing is automatic.
+      </p>
+    </div>
+
+    <ol class="pipe" aria-label="Four things happen on every task: the model reads the project, sizes the blast radius, routes to whoever owns that surface, and verifies exactly what it changed.">
+  <li class="pipe-step reveal">
+    <span class="pipe-num" aria-hidden="true">01</span>
+    <h3>It reads the project before it edits</h3>
+    <p>Once per session: package manager, config, CI/CD, ORM and migration layout, architecture shape, and the real test command. What it cannot detect it marks <code>UNKNOWN</code> rather than guessing — a wrong assumption is worse than a stated gap.</p>
+  </li>
+
+  <li class="pipe-step reveal">
+    <span class="pipe-num" aria-hidden="true">02</span>
+    <h3>It sizes the blast radius before it plans</h3>
+    <p>Every task lands in a tier, decided before a single file is opened. A one-line CSS fix goes straight through. Anything touching auth, payments, database schema, CI/CD, secrets or infrastructure lands higher.</p>
+    <div class="tiers">
+      <span class="tier"><b>0 – 2</b> straight through, smallest safe diff</span>
+      <span class="tier tier--hot"><b>3 – 4</b> plan mode, read-only, no edits until you say yes</span>
+    </div>
+  </li>
+
+  <li class="pipe-step reveal">
+    <span class="pipe-num" aria-hidden="true">03</span>
+    <h3>It routes to whoever owns that surface</h3>
+    <p>A guarded noun outranks a task verb: "fix the CSS in the login form" is a security question, not a styling one. Rule files load the same way — by path glob, so a Flutter project never pays for the REST-API rules.</p>
+    <div class="branch">
+      <article>
+        <span class="tag">tier 3+</span>
+        <h4>A guard</h4>
+        <p>Read-only by tool grant, not by instruction: there is no Edit or Write tool in its configuration to reach for. It produces a plan and stops.</p>
+      </article>
+      <article>
+        <span class="tag">tier 0 – 2</span>
+        <h4>An implementer</h4>
+        <p>Works inside the conventions it just read, changes the smallest thing that fixes the problem, and leaves the refactor you did not ask for alone.</p>
+      </article>
+    </div>
+  </li>
+
+  <li class="pipe-step reveal">
+    <span class="pipe-num" aria-hidden="true">04</span>
+    <h3>It verifies the specific thing it changed</h3>
+    <p>Targeted test for behaviour, lint plus test for a new file, a build for a new route, a type-check for a type change. Never the full suite for a one-file edit, and no "done" without the command output behind it.</p>
+  </li>
+</ol>
+
+  </div>
+</section>
+
+<section id="economy" class="band">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">03 — Context economy</p>
+      <h2>You pay for what the task touches.</h2>
+      <p class="lede">
+        A configuration kit is a standing tax on every prompt you ever send. This one is measured,
+        capped, and most of it never loads.
+      </p>
+    </div>
+
+    <div class="econ">
+      <div class="econ-panel reveal">
+        <div class="econ-main">
+          <p class="econ-figure"><b class="count" style="--to: 463"><span>463</span></b><span>lines load on every turn</span></p>
+          <div class="econ-bar">
+            <p class="econ-bar-head"><span>Share of the rule set</span><b>18%</b></p>
+            <div class="meter" role="img" aria-label="463 of 2581 rule-set lines load unconditionally — 18 percent">
+              <span class="meter-fill" style="width: 18%"></span>
+            </div>
+            <p class="econ-scale"><span>463 loaded</span><span>2581 lines in total</span></p>
+          </div>
+          <div class="econ-bar">
+            <p class="econ-bar-head"><span>Always-loaded budget</span><b>463 / 500</b></p>
+            <div class="meter meter--budget" role="img" aria-label="463 of a 500-line cap in use">
+              <span class="meter-fill" style="width: calc(463 / 500 * 100%)"></span>
+            </div>
+            <p class="econ-scale"><span>enforced by a script, not a guideline</span><span>cap 500</span></p>
+          </div>
+        </div>
+        <ul class="econ-grid">
+        <li class="econ-card econ-card--always">
+          <span class="econ-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
+          <div class="econ-card-body">
+            <p class="econ-kind">Unconditional<span class="econ-pill">every turn</span></p>
+            <p class="econ-value">3 files</p>
+            <p class="econ-desc">The protocol and the core rules, loaded on every turn under a combined cap of 500 lines.</p>
+          </div>
+        </li>
+        <li class="econ-card econ-card--path">
+          <span class="econ-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m10 12 2 2 4-4"/></svg></span>
+          <div class="econ-card-body">
+            <p class="econ-kind">Path-scoped<span class="econ-pill">on match</span></p>
+            <p class="econ-value">10 rule files</p>
+            <p class="econ-desc">Each loads only when a file you touch matches its glob — a Flutter repo never pays for REST rules.</p>
+          </div>
+        </li>
+        <li class="econ-card econ-card--demand">
+          <span class="econ-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2"/><path d="M9 7h6M9 11h4"/></svg></span>
+          <div class="econ-card-body">
+            <p class="econ-kind">On demand<span class="econ-pill">when asked</span></p>
+            <p class="econ-value">18 reference docs</p>
+            <p class="econ-desc">Read only when a skill asks for one — never preloaded.</p>
+          </div>
+        </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install" class="band">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">04 — Install</p>
+      <h2>Pick your tool. A few lines each.</h2>
+    </div>
+
+    <div class="install reveal">
+      <input class="visually-hidden" type="radio" name="tool" id="tool-claude" checked>
+      <input class="visually-hidden" type="radio" name="tool" id="tool-codex">
+      <input class="visually-hidden" type="radio" name="tool" id="tool-agy">
+
+      <div class="tabs" role="group" aria-label="Choose your tool">
+        <label for="tool-claude">Claude Code</label>
+        <label for="tool-codex">Codex</label>
+        <label for="tool-agy">Antigravity</label>
+      </div>
+
+      <div class="tool tool--claude">
+        <figure class="term">
+          <figcaption class="term-bar"><span class="term-dots" aria-hidden="true"><i></i></span> claude — plugin install</figcaption>
+          <ol class="steps">
+          <li>
+            <code>/plugin marketplace add mtvrkan/senior-dev-kit</code>
+            <span>Registers this repository as a plugin marketplace.</span>
+          </li>
+          <li>
+            <code>/plugin install senior-dev-kit@senior-dev-kit</code>
+            <span>Pulls the agents, skills, commands and stack presets.</span>
+          </li>
+          <li>
+            <code>/kit-setup</code>
+            <span>Writes the path-scoped rules and permission rules a plugin cannot. Shows what it will do, waits for a yes, backs up what it touches.</span>
+          </li>
+          </ol>
+        </figure>
+        <p class="note install-note">Restart Claude Code, then run <code>/kit-doctor</code>. Updates arrive through <code>/plugin marketplace update</code>.</p>
+      </div>
+
+      <div class="tool tool--codex">
+        <figure class="term">
+          <figcaption class="term-bar"><span class="term-dots" aria-hidden="true"><i></i></span> codex — plugin install</figcaption>
+          <ol class="steps">
+          <li>
+            <code>codex plugin marketplace add mtvrkan/senior-dev-kit</code>
+            <span>Registers this repository as a Codex marketplace.</span>
+          </li>
+          <li>
+            <code>codex plugin add senior-dev-kit@senior-dev-kit</code>
+            <span>Installs the skills, rules, presets and the guard hook.</span>
+          </li>
+          <li>
+            <code>$kit-setup</code>
+            <span>In a new session, after trusting the hooks in <code>/hooks</code>: adds the agents, command rules and protocol a plugin cannot carry.</span>
+          </li>
+          </ol>
+        </figure>
+        <p class="note install-note">To update: <code>codex plugin marketplace upgrade senior-dev-kit</code>, then the <code>plugin add</code> line again.</p>
+      </div>
+
+      <div class="tool tool--agy">
+        <figure class="term">
+          <figcaption class="term-bar"><span class="term-dots" aria-hidden="true"><i></i></span> agy — plugin install</figcaption>
+          <ol class="steps">
+          <li>
+            <code>agy plugin install https://github.com/mtvrkan/senior-dev-kit/tree/main/antigravity</code>
+            <span>One command, no clone. Rules, agents, skills and the guard hook load from the plugin.</span>
+          </li>
+          </ol>
+        </figure>
+        <p class="note install-note">Run the same command again to update. Point it at the <code>antigravity</code> folder, not the repository root.</p>
+      </div>
+
+      <details class="alt">
+        <summary>Or copy the Claude Code files yourself</summary>
+        <pre><code>git clone https://github.com/mtvrkan/senior-dev-kit.git
+cd senior-dev-kit
+node claude/scripts/install.mjs --dry-run
+node claude/scripts/install.mjs</code></pre>
+        <p class="note">Node.js 18 or newer, no dependencies. Your <code>CLAUDE.md</code> gets the protocol inside markers, your <code>settings.json</code> gets the deny rules merged in, and anything overwritten is backed up first. Pick one path, not both.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="inside" class="band">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">05 — Inside</p>
+      <h2>What you actually get.</h2>
+    </div>
+
+    <div class="bento">
+      <article class="tile reveal">
+        <b class="count" style="--to: 8"><span>8</span></b>
+        <p class="kind">agents</p>
+        <h3>Guards that cannot write</h3>
+        <p>
+          Four are read-only by tool grant, not by instruction: there is no Edit or Write tool in
+          their configuration to reach for. They produce a plan and stop. The rest
+          implement.
+        </p>
+      </article>
+
+      <article class="tile reveal">
+        <b class="count" style="--to: 30"><span>30</span></b>
+        <p class="kind">skills</p>
+        <h3>A procedure per task shape</h3>
+        <p>
+          Fix a bug, add a page, review a migration, gate a release — each a written discipline the
+          model follows instead of improvising. Most trigger on task shape; a few are manual-only
+          by design.
+        </p>
+      </article>
+
+      <article class="tile reveal">
+        <b class="count" style="--to: 12"><span>12</span></b>
+        <p class="kind">rule files</p>
+        <h3>A context budget with a gate behind it</h3>
+        <p>
+          Three files load every turn, under a combined line cap a script enforces. The rest load
+          on a path-glob match, and the 18 reference docs load only when a skill needs
+          one.
+        </p>
+      </article>
+
+      <article class="tile tile--wide reveal">
+        <div>
+          <b class="count" style="--to: 475"><span>475</span></b>
+          <p class="kind">deny rules</p>
+          <h3>Files the model is not allowed to open</h3>
+          <p>
+            Not a prompt asking nicely — permission rules the harness enforces before a tool ever
+            runs, so a secret cannot reach the context window in the first place.
+          </p>
+        </div>
+        <div class="denylist" aria-label="Examples of denied paths">
+          <span>.env</span>
+          <span>.env.*</span>
+          <span>*.pem</span>
+          <span>*.key</span>
+          <span>id_rsa</span>
+          <span>.ssh/</span>
+          <span>serviceAccountKey.json</span>
+          <span>*.tfstate</span>
+          <span>kubeconfig</span>
+          <span>secrets/</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="presets" aria-label="Stack presets">
+  <div class="wrap">
+    <p class="eyebrow">28 stack presets · house conventions per stack</p>
+    <p class="visually-hidden">Stack presets included: angular, astro, django, docker, dotnet, drizzle, fallback, fastapi, flutter, go-api, kubernetes, laravel, mongodb, nestjs, nextjs-saas, node-express, nuxt, postgres, prisma, rails, react-native, react-vite, rust-axum, spring-boot, supabase, sveltekit, swiftui, terraform.</p>
+  </div>
+  <div class="preset-rail" aria-hidden="true">
+    <div class="preset-track"><span>angular</span><span>astro</span><span>django</span><span>docker</span><span>dotnet</span><span>drizzle</span><span>fallback</span><span>fastapi</span><span>flutter</span><span>go-api</span><span>kubernetes</span><span>laravel</span><span>mongodb</span><span>nestjs</span><span>nextjs-saas</span><span>node-express</span><span>nuxt</span><span>postgres</span><span>prisma</span><span>rails</span><span>react-native</span><span>react-vite</span><span>rust-axum</span><span>spring-boot</span><span>supabase</span><span>sveltekit</span><span>swiftui</span><span>terraform</span><span>angular</span><span>astro</span><span>django</span><span>docker</span><span>dotnet</span><span>drizzle</span><span>fallback</span><span>fastapi</span><span>flutter</span><span>go-api</span><span>kubernetes</span><span>laravel</span><span>mongodb</span><span>nestjs</span><span>nextjs-saas</span><span>node-express</span><span>nuxt</span><span>postgres</span><span>prisma</span><span>rails</span><span>react-native</span><span>react-vite</span><span>rust-axum</span><span>spring-boot</span><span>supabase</span><span>sveltekit</span><span>swiftui</span><span>terraform</span></div>
+  </div>
+</section>
+
+<section id="built" class="band">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">06 — Verified</p>
+      <h2>Every number on this page is derived, not typed.</h2>
+      <p class="lede">
+        A configuration kit rots quietly. Nothing crashes when a rule file starts recommending a
+        tool another rule retired, or when a README claims a count that stopped being true six
+        commits ago.
+      </p>
+    </div>
+
+    <div class="gate">
+      <div class="gate-copy reveal">
+        <p>
+          So the repository checks what a test suite normally cannot: every count on this page is
+          re-derived from disk, the line budget of the always-loaded files is pinned, each rule's
+          globs are checked against the layouts they claim, and the kit's own examples are graded
+          against the prose around them.
+        </p>
+        <p class="note">
+          Findings get closed at the root, and the check that closes one gets written down, so the
+          same class cannot come back unnoticed. That is the whole method. Even the step list on
+          the right is read out of the gate runner rather than transcribed next to it.
+        </p>
+        <div class="cta">
+          <a class="btn btn--ghost" href="https://github.com/mtvrkan/senior-dev-kit#readme">Read the README<span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="https://github.com/mtvrkan/senior-dev-kit/blob/main/CONTRIBUTING.md">Contributing<span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <figure class="term gate-run reveal">
+        <figcaption class="term-bar"><span class="term-dots" aria-hidden="true"><i></i></span> npm run check</figcaption>
+        <ol><li><span class="tick" aria-hidden="true"></span>test</li><li><span class="tick" aria-hidden="true"></span>validate</li><li><span class="tick" aria-hidden="true"></span>link-check</li><li><span class="tick" aria-hidden="true"></span>consistency-check</li><li><span class="tick" aria-hidden="true"></span>docs-check</li><li><span class="tick" aria-hidden="true"></span>routing-eval<small>static only — live scoring needs RUN_ROUTING_EVAL=1 and the claude CLI</small></li><li><span class="tick" aria-hidden="true"></span>behavior-eval<small>static only — live scoring needs RUN_BEHAVIOR_EVAL=1 and the claude CLI</small></li><li><span class="tick" aria-hidden="true"></span>check-plugin</li><li><span class="tick" aria-hidden="true"></span>check-codex</li><li><span class="tick" aria-hidden="true"></span>check-antigravity</li><li><span class="tick" aria-hidden="true"></span>check-ports<small>installs only where the codex / agy CLIs exist — a missing CLI is skipped and says so</small></li><li><span class="tick" aria-hidden="true"></span>check-install<small>copy installs only — where there is none it compares nothing, and says so in its own output</small></li><li><span class="tick" aria-hidden="true"></span>typecheck</li><li><span class="tick" aria-hidden="true"></span>lint</li><li><span class="tick" aria-hidden="true"></span>markdown-lint</li><li><span class="tick" aria-hidden="true"></span>audit</li></ol>
+        <figcaption class="term-foot">16 steps · all green before anything ships</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <section class="foot-cta" aria-labelledby="foot-cta-title">
+      <div class="foot-cta-copy">
+        <h2 id="foot-cta-title">Put a senior team behind every prompt.</h2>
+        <p>A few lines in Claude Code or Codex, one in Antigravity. MIT licensed, no dependencies, and every guard read-only by design.</p>
+      </div>
+      <div class="cta">
+        <a class="btn btn--primary" href="#install">Install now</a>
+        <a class="btn btn--ghost" href="https://github.com/mtvrkan/senior-dev-kit">Star on GitHub<span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <div class="foot">
+      <div class="foot-main">
+        <a class="foot-brand" href="/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Senior Dev Kit">
+  <rect width="32" height="32" rx="9" fill="#D97757"/>
+  <path d="M13 9 L7.5 16 L13 23" fill="none" stroke="#20140F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="21" cy="16" r="2.75" fill="#20140F"/>
+</svg><span>Senior Dev Kit</span></a>
+        <p class="foot-tag">Agents, skills, rules and guardrails that make Claude Code, Codex and Antigravity behave like a senior engineering team.</p>
+        <a class="foot-release" href="https://github.com/mtvrkan/senior-dev-kit/releases"><span class="pulse-dot" aria-hidden="true"></span>v2.0.1 · Release notes</a>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="#compare">Side by side</a></li>
+            <li><a href="#how">Mechanics</a></li>
+            <li><a href="#economy">Context economy</a></li>
+            <li><a href="#install">Install</a></li>
+            <li><a href="#inside">Inside</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="https://github.com/mtvrkan/senior-dev-kit#readme">README</a></li>
+            <li><a href="https://github.com/mtvrkan/senior-dev-kit/blob/main/CHANGELOG.md">Changelog</a></li>
+            <li><a href="https://github.com/mtvrkan/senior-dev-kit/releases">Releases</a></li>
+            <li><a href="https://github.com/mtvrkan/senior-dev-kit/blob/main/CONTRIBUTING.md">Contributing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li><a href="https://github.com/mtvrkan/senior-dev-kit">GitHub</a></li>
+            <li><a href="https://github.com/mtvrkan/senior-dev-kit/issues">Issues</a></li>
+            <li><a href="https://github.com/mtvrkan/senior-dev-kit/blob/main/SECURITY.md">Security policy</a></li>
+            <li><a href="https://github.com/mtvrkan/senior-dev-kit/blob/main/LICENSE">MIT License</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="foot-base">
+      <p>© Senior Dev Kit · MIT licensed</p>
+      <p class="foot-credit">Developed with <span class="heart" aria-hidden="true">♥</span><span class="visually-hidden">love</span>
+      by <a href="https://mtvrkan.com" rel="me">mtvrkan</a></p>
+    </div>
+  </div>
+</footer>
+
+<a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+</body>
+</html>
