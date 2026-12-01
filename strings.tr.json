@@ -1,5 +1,16 @@
 {
-  "ogHeadline": "Modele <em>neyin tehlikeli</em> olduğunu öğret.",
+  "ogHeadline": "Yapay zekâ ajanını <em>kıdemli bir ekibe</em> dönüştür.",
+  "ogTermPrompt": "users tablosuna kolon ekle",
+  "ogTermGuard": "◆ katman 3 — veritabanı şeması · db-guard",
+  "ogTermNote": "  salt okunur. henüz hiçbir şey yazılmadı.",
+  "ogTermBar": "claude — senior-dev-kit ile",
+  "ogTermStep2": "  2  parti parti backfill",
+  "ogTermStep3": "  3  geri alma: DROP COLUMN",
+  "ogTermWait": "  onayın bekleniyor",
+  "ogAgents": "ajan",
+  "ogSkills": "skill",
+  "ogPresets": "preset",
+  "ogDenyRules": "deny kuralı",
 
   "pipeTitle": "Her işte dört şey olur: model önce projeyi okur, etki alanını ölçer, o alanın sahibine yönlendirir ve tam olarak neyi değiştirdiyse onu doğrular.",
 

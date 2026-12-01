@@ -2,84 +2,141 @@
 <!-- Source for the 1200x630 social cards. Not published: `scripts/gen-og.ts` renders this
      once per locale, screenshots each with headless Chrome, and writes og.png / og.tr.png
      next to it. Kept as HTML rather than hand-drawn so the card cannot drift from the page's
-     own palette and type — it reads the same {{tokens}} the landing page does, and its
-     headline comes from strings.<locale>.json like every other translated line. -->
+     own palette and type — it mirrors the hero (glass over soft orbs, brand-gradient emphasis,
+     the guard terminal), reads the same {{tokens}} the landing page does, and takes every
+     translated line from strings.<locale>.json. Redesign the page, re-render this. -->
 <html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <style>
-  * { box-sizing: border-box; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1200px; height: 630px; }
   body {
     position: relative;
     overflow: hidden;
-    background: #0b0a09;
-    color: #f2efe9;
-    font-family: "Inter", "Segoe UI Variable Text", "Segoe UI", Arial, sans-serif;
+    background: #07080d;
+    color: #eef0f8;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", Inter, Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .glow {
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
-  }
-  .glow-a {
-    width: 900px; height: 900px; left: -260px; top: -320px;
-    background: radial-gradient(circle, #e08b6c 0%, transparent 64%);
-    opacity: 0.28;
-  }
-  .glow-b {
-    width: 760px; height: 760px; right: -240px; bottom: -340px;
-    background: radial-gradient(circle, #e08b6c 0%, transparent 68%);
-    opacity: 0.18;
-  }
+  .orb { position: absolute; border-radius: 50%; }
+  .orb-1 { width: 760px; height: 640px; right: -180px; top: -260px; background: radial-gradient(closest-side, rgb(217 119 87 / 0.42), transparent); }
+  .orb-2 { width: 760px; height: 640px; left: -300px; top: -120px; background: radial-gradient(closest-side, rgb(70 110 220 / 0.4), transparent); }
+  .orb-3 { width: 700px; height: 560px; right: -160px; bottom: -300px; background: radial-gradient(closest-side, rgb(130 90 220 / 0.36), transparent); }
+  .orb-4 { width: 640px; height: 520px; left: 120px; bottom: -340px; background: radial-gradient(closest-side, rgb(40 160 140 / 0.26), transparent); }
+
   .card {
     position: relative;
     height: 100%;
-    padding: 88px 96px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    padding: 52px 64px 48px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 28px;
   }
-  .top { display: flex; align-items: center; gap: 20px; }
-  .top svg { width: 56px; height: 56px; border-radius: 16px; display: block; }
-  .top span {
-    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-    font-size: 24px;
-    letter-spacing: 0.02em;
-    color: #f2efe9;
+  .glass {
+    background: rgb(255 255 255 / 0.06);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 0 0 1px rgb(255 255 255 / 0.1), 0 18px 48px -20px rgb(0 0 0 / 0.7);
   }
+
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand svg { width: 44px; height: 44px; border-radius: 12px; display: block; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 9px 18px 9px 14px; border-radius: 999px;
+    color: #a6acc2; font-size: 17px; font-weight: 600;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #34b877; box-shadow: 0 0 0 4px rgb(52 184 119 / 0.18); }
+
+  .main { display: grid; grid-template-columns: 1fr 452px; gap: 44px; align-items: center; }
   h1 {
-    max-width: 20ch;
-    font-family: "Sitka Display", "Palatino Linotype", Georgia, serif;
-    font-size: 82px;
-    font-weight: 600;
-    line-height: 1.04;
-    letter-spacing: -0.025em;
+    font-size: 66px;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
   }
-  h1 em { font-style: italic; color: #eda184; }
-  .foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-    font-size: 22px;
-    color: #a8a49c;
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(100deg, #f4a98c 0%, #e07a62 45%, #d0708c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-  .foot b { color: #eda184; font-weight: 400; }
+
+  .term {
+    border-radius: 24px;
+    background: rgb(4 5 10 / 0.72);
+    color: #dfe3ef;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 0 0 1px rgb(255 255 255 / 0.1), 0 40px 80px -36px rgb(0 0 0 / 0.9);
+    overflow: hidden;
+  }
+  .bar {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgb(255 255 255 / 0.09);
+    color: #8e95ac;
+    font: 500 14px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; background: #ff6b5f; }
+  .dots i:nth-child(2) { background: #ffbe3c; }
+  .dots i:nth-child(3) { background: #2fcb53; }
+  .body {
+    padding: 20px 22px 24px;
+    font: 400 16px/1.7 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    white-space: pre;
+  }
+  .body div { overflow: hidden; text-overflow: ellipsis; }
+  .pr { color: #ffffff; font-weight: 600; }
+  .pr::before { content: "› "; color: #f4a98c; font-weight: 400; }
+  .guard { color: #f4a98c; }
+  .dim { color: #8e95ac; }
+  .ok { color: #8fdcb0; }
+  .sp { height: 10px; }
+
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .stats { display: flex; border-radius: 20px; overflow: hidden; }
+  .stats div { padding: 12px 24px; display: flex; align-items: baseline; gap: 10px; }
+  .stats div + div { box-shadow: -1px 0 0 rgb(255 255 255 / 0.1); }
+  .stats b {
+    font-size: 30px; font-weight: 700; letter-spacing: -0.03em;
+    background: linear-gradient(100deg, #f4a98c 0%, #e07a62 45%, #d0708c 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .stats span { color: #a6acc2; font-size: 17px; font-weight: 600; }
+  .meta { color: #9299b0; font: 500 17px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; text-align: right; }
+  .meta b { color: #f4a98c; font-weight: 600; }
 </style>
 </head>
 <body>
-<div class="glow glow-a"></div>
-<div class="glow glow-b"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="orb orb-4"></div>
 
 <div class="card">
-  <div class="top">{{mark}}<span>Senior Dev Kit</span></div>
-  <h1>{{ogHeadline}}</h1>
+  <div class="top">
+    <div class="brand">{{mark}}<span>Senior Dev Kit</span></div>
+    <div class="chip glass"><span class="dot"></span>Claude Code · Codex · Antigravity</div>
+  </div>
+
+  <div class="main">
+    <h1>{{ogHeadline}}</h1>
+    <div class="term">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span>{{ogTermBar}}</div>
+      <div class="body"><div class="pr">{{ogTermPrompt}}</div><div class="sp"></div><div class="guard">{{ogTermGuard}}</div><div class="dim">{{ogTermNote}}</div><div class="sp"></div><div>  PLAN</div><div>  1  ADD COLUMN plan text NULL</div><div>{{ogTermStep2}}</div><div>{{ogTermStep3}}</div><div class="sp"></div><div class="ok">{{ogTermWait}}</div></div>
+    </div>
+  </div>
+
   <div class="foot">
-    <span>{{repoSlug}}</span>
-    <span><b>MIT</b> · v{{version}}</span>
+    <div class="stats glass">
+      <div><b>{{agents}}</b><span>{{ogAgents}}</span></div>
+      <div><b>{{skills}}</b><span>{{ogSkills}}</span></div>
+      <div><b>{{presets}}</b><span>{{ogPresets}}</span></div>
+      <div><b>{{denyRules}}</b><span>{{ogDenyRules}}</span></div>
+    </div>
+    <div class="meta">{{repoSlug}}<br><br><b>MIT</b> · v{{version}}</div>
   </div>
 </div>
 </body>

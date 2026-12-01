@@ -1,5 +1,16 @@
 {
-  "ogHeadline": "Give Claude Code a sense of <em>blast radius</em>.",
+  "ogHeadline": "Turn your AI coding agent into a <em>senior engineering team</em>.",
+  "ogTermPrompt": "add a column to the users table",
+  "ogTermGuard": "◆ tier 3 — database schema · db-guard",
+  "ogTermNote": "  read-only. nothing has been written.",
+  "ogTermBar": "claude — with senior-dev-kit",
+  "ogTermStep2": "  2  backfill in batches",
+  "ogTermStep3": "  3  rollback: DROP COLUMN",
+  "ogTermWait": "  awaiting your approval",
+  "ogAgents": "agents",
+  "ogSkills": "skills",
+  "ogPresets": "presets",
+  "ogDenyRules": "deny rules",
 
   "pipeTitle": "Four things happen on every task: the model reads the project, sizes the blast radius, routes to whoever owns that surface, and verifies exactly what it changed.",
 
