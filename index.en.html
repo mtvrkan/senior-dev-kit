@@ -47,7 +47,6 @@
     <nav aria-label="Primary">
       <a href="#compare">Side by side</a>
       <a href="#how">Mechanics</a>
-      <a href="#economy">Economy</a>
       <a href="#install">Install</a>
       <a href="#inside">Inside</a>
     </nav>
@@ -159,50 +158,6 @@
 
     {{pipeline}}
 
-    <div class="routes-wrap reveal">
-      <h3>What that looks like in practice</h3>
-      <p>Ordinary requests, and where each one lands before a single file is touched.</p>
-      <ul class="routes" aria-label="Example requests and where each one routes">
-        <li class="route">
-          <p class="route-say">fix the broken link on the login page</p>
-          <p class="route-meta">
-            <span class="tier">tier 1</span>
-            <span class="agent">bug-hunter</span>
-          </p>
-        </li>
-        <li class="route">
-          <p class="route-say">add a settings page</p>
-          <p class="route-meta">
-            <span class="tier">tier 2</span>
-            <span class="agent">senior-engineer</span>
-          </p>
-        </li>
-        <li class="route">
-          <p class="route-say">redesign the checkout flow</p>
-          <p class="route-meta">
-            <span class="tier tier--hot">tier 3</span>
-            <span class="agent">feature-plan</span>
-            <span class="to" aria-hidden="true">→</span>
-            <span class="agent agent--guard">security-guard</span>
-          </p>
-        </li>
-        <li class="route">
-          <p class="route-say">add SBOM generation to the Docker CI</p>
-          <p class="route-meta">
-            <span class="tier tier--hot">tier 3</span>
-            <span class="agent agent--guard">devops-guard</span>
-          </p>
-        </li>
-        <li class="route route--wide">
-          <p class="route-say">add a column to the users table</p>
-          <p class="route-meta">
-            <span class="tier tier--hot">tier 3</span>
-            <span class="agent agent--guard">db-guard</span>
-            <em class="why">plan first — no migration without approval</em>
-          </p>
-        </li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -231,22 +186,6 @@
         </dl>
       </div>
 
-      <ul class="checks reveal">
-        <li><b>Three files load unconditionally</b> — the protocol and the two rules with no path
-          scope. Their combined line count is capped, and the cap fails the build, so
-          "always-loaded" cannot quietly become "always-loaded and bloated".</li>
-        <li><b>The other {{pathScopedRules}} rule files wait for a path match</b> — a Flutter
-          project never pays for the REST-API rules, and touching a migration pulls in the
-          database rules by itself.</li>
-        <li><b>{{agentDocs}} reference docs load only when a skill asks</b> — the per-stack command
-          table, the zero-downtime migration playbook, the dependency-audit guide. Read once, when
-          needed, rather than carried all session.</li>
-        <li><b>Trivial work skips the survey entirely</b> — a single file under ten lines runs no
-          boot sequence: no manifest read, no config scan, no architecture detection.</li>
-        <li><b>Verification is targeted, and reading is delegated</b> — the test for the thing that
-          changed rather than the whole suite, and read-heavy sweeps go to subagents with their own
-          context window, so only the conclusion comes back.</li>
-      </ul>
     </div>
   </div>
 </section>
@@ -255,12 +194,21 @@
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow">04 — Install</p>
-      <h2>Three lines, typed inside Claude Code.</h2>
+      <h2>Pick your tool. A few lines each.</h2>
     </div>
 
-    <div class="install">
-      <div class="reveal">
-        <p class="badge">Recommended</p>
+    <div class="install reveal">
+      <input class="visually-hidden" type="radio" name="tool" id="tool-claude" checked>
+      <input class="visually-hidden" type="radio" name="tool" id="tool-codex">
+      <input class="visually-hidden" type="radio" name="tool" id="tool-agy">
+
+      <div class="tabs" role="group" aria-label="Choose your tool">
+        <label for="tool-claude">Claude Code</label>
+        <label for="tool-codex">Codex</label>
+        <label for="tool-agy">Antigravity</label>
+      </div>
+
+      <div class="tool tool--claude">
         <figure class="term">
           <figcaption class="term-bar"><span class="term-dots" aria-hidden="true"><i></i></span> claude — plugin install</figcaption>
           <ol class="steps">
@@ -274,36 +222,14 @@
           </li>
           <li>
             <code>/kit-setup</code>
-            <span>Writes the two things a plugin structurally cannot: the path-scoped rules and
-              the permission rules. It shows you exactly what it will do, waits for a yes, and
-              backs up anything it touches.</span>
+            <span>Writes the path-scoped rules and permission rules a plugin cannot. Shows what it will do, waits for a yes, backs up what it touches.</span>
           </li>
           </ol>
         </figure>
-        <p class="note install-note">
-          Restart Claude Code, then run <code>/kit-doctor</code> to confirm every piece landed.
-          Updates arrive through <code>/plugin marketplace update</code>.
-        </p>
+        <p class="note install-note">Restart Claude Code, then run <code>/kit-doctor</code>. Updates arrive through <code>/plugin marketplace update</code>.</p>
       </div>
 
-      <div class="alt reveal">
-        <h3>Or install the files yourself</h3>
-        <p class="note">Node.js 18 or newer, no dependencies.</p>
-        <pre><code>git clone {{repoUrl}}.git
-cd senior-dev-kit
-node claude/scripts/install.mjs --dry-run
-node claude/scripts/install.mjs</code></pre>
-        <p class="note">
-          Nothing you had is destroyed: the protocol goes into your <code>CLAUDE.md</code> inside
-          markers, deny rules are merged into your <code>settings.json</code>, and anything
-          overwritten is backed up first. Pick one path, not both.
-        </p>
-      </div>
-    </div>
-    <div class="ports reveal">
-      <h3>Also on Codex and Antigravity</h3>
-      <p class="note">Both plugins are generated from the same sources on every change and pass the same gate.</p>
-      <div class="ports-grid">
+      <div class="tool tool--codex">
         <figure class="term">
           <figcaption class="term-bar"><span class="term-dots" aria-hidden="true"><i></i></span> codex — plugin install</figcaption>
           <ol class="steps">
@@ -313,27 +239,38 @@ node claude/scripts/install.mjs</code></pre>
           </li>
           <li>
             <code>codex plugin add senior-dev-kit@senior-dev-kit</code>
-            <span>Installs the skills, rules, presets and the deny-list guard hook.</span>
+            <span>Installs the skills, rules, presets and the guard hook.</span>
           </li>
           <li>
             <code>$kit-setup</code>
-            <span>In a new session, after trusting the hooks in <code>/hooks</code>: installs the
-              custom agents, command rules and protocol block a Codex plugin cannot carry.</span>
+            <span>In a new session, after trusting the hooks in <code>/hooks</code>: adds the agents, command rules and protocol a plugin cannot carry.</span>
           </li>
           </ol>
         </figure>
+        <p class="note install-note">To update: <code>codex plugin marketplace upgrade senior-dev-kit</code>, then the <code>plugin add</code> line again.</p>
+      </div>
+
+      <div class="tool tool--agy">
         <figure class="term">
           <figcaption class="term-bar"><span class="term-dots" aria-hidden="true"><i></i></span> agy — plugin install</figcaption>
           <ol class="steps">
           <li>
             <code>agy plugin install https://github.com/{{repoSlug}}/tree/main/antigravity</code>
-            <span>One command, no clone. Rules, agents, skills and the guard hook all load from
-              the plugin; running it again updates it. Point it at the <code>antigravity</code>
-              folder, not the repository root.</span>
+            <span>One command, no clone. Rules, agents, skills and the guard hook load from the plugin.</span>
           </li>
           </ol>
         </figure>
+        <p class="note install-note">Run the same command again to update. Point it at the <code>antigravity</code> folder, not the repository root.</p>
       </div>
+
+      <details class="alt">
+        <summary>Or copy the Claude Code files yourself</summary>
+        <pre><code>git clone {{repoUrl}}.git
+cd senior-dev-kit
+node claude/scripts/install.mjs --dry-run
+node claude/scripts/install.mjs</code></pre>
+        <p class="note">Node.js 18 or newer, no dependencies. Your <code>CLAUDE.md</code> gets the protocol inside markers, your <code>settings.json</code> gets the deny rules merged in, and anything overwritten is backed up first. Pick one path, not both.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -431,19 +368,11 @@ node claude/scripts/install.mjs</code></pre>
     <div class="gate">
       <div class="gate-copy reveal">
         <p>
-          So the repository checks what a test suite normally cannot. On every change, the
-          consistency checks:
+          So the repository checks what a test suite normally cannot: every count on this page is
+          re-derived from disk, the line budget of the always-loaded files is pinned, each rule's
+          globs are checked against the layouts they claim, and the kit's own examples are graded
+          against the prose around them.
         </p>
-        <ul class="checks">
-          <li><b>Re-derive every count</b> from disk — the figures in the rail at the top of this
-            page come from that same derivation at build time.</li>
-          <li><b>Pin the line budget</b> of the three files that load on every turn, so the
-            context cost of the kit cannot creep.</li>
-          <li><b>Verify each rule's globs</b> actually reach the layouts it claims to cover.</li>
-          <li><b>Grade the kit's own code examples</b> against the prose around them — the
-            example that logged a user's email nineteen lines under "never log PII" is why.</li>
-          <li><b>Fail the build</b> if a preset recommends a tool a rule file retires.</li>
-        </ul>
         <p class="note">
           Findings get closed at the root, and the check that closes one gets written down, so the
           same class cannot come back unnoticed. That is the whole method. Even the step list on

@@ -47,7 +47,6 @@
     <nav aria-label="Ana">
       <a href="#compare">Yan yana</a>
       <a href="#how">İşleyiş</a>
-      <a href="#economy">Ekonomi</a>
       <a href="#install">Kurulum</a>
       <a href="#inside">İçindekiler</a>
     </nav>
@@ -161,50 +160,6 @@
 
     {{pipeline}}
 
-    <div class="routes-wrap reveal">
-      <h3>Pratikte nasıl görünüyor</h3>
-      <p>Sıradan istekler ve daha tek dosyaya dokunulmadan her birinin nereye düştüğü.</p>
-      <ul class="routes" aria-label="Örnek istekler ve her birinin yönlendiği yer">
-        <li class="route">
-          <p class="route-say">login sayfasındaki kırık linki düzelt</p>
-          <p class="route-meta">
-            <span class="tier">katman 1</span>
-            <span class="agent">bug-hunter</span>
-          </p>
-        </li>
-        <li class="route">
-          <p class="route-say">ayarlar sayfası ekle</p>
-          <p class="route-meta">
-            <span class="tier">katman 2</span>
-            <span class="agent">senior-engineer</span>
-          </p>
-        </li>
-        <li class="route">
-          <p class="route-say">checkout akışını yeniden tasarla</p>
-          <p class="route-meta">
-            <span class="tier tier--hot">katman 3</span>
-            <span class="agent">feature-plan</span>
-            <span class="to" aria-hidden="true">→</span>
-            <span class="agent agent--guard">security-guard</span>
-          </p>
-        </li>
-        <li class="route">
-          <p class="route-say">Docker CI'ya SBOM üretimi ekle</p>
-          <p class="route-meta">
-            <span class="tier tier--hot">katman 3</span>
-            <span class="agent agent--guard">devops-guard</span>
-          </p>
-        </li>
-        <li class="route route--wide">
-          <p class="route-say">users tablosuna kolon ekle</p>
-          <p class="route-meta">
-            <span class="tier tier--hot">katman 3</span>
-            <span class="agent agent--guard">db-guard</span>
-            <em class="why">önce plan — onay olmadan migration yok</em>
-          </p>
-        </li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -233,24 +188,6 @@
         </dl>
       </div>
 
-      <ul class="checks reveal">
-        <li><b>Koşulsuz yüklenen üç dosya var</b> — protokol ve yola bağlı olmayan iki kural.
-          Toplam satır sayılarının bir tavanı var ve tavan aşılırsa kapı düşüyor; yani
-          &quot;her zaman yüklenen&quot;, sessizce &quot;her zaman yüklenen ve şişmiş&quot; hâline
-          gelemiyor.</li>
-        <li><b>Diğer {{pathScopedRules}} kural dosyası yol eşleşmesini bekliyor</b> — bir Flutter
-          projesi REST-API kurallarının bedelini hiç ödemiyor, bir migration&apos;a dokunmak ise
-          veritabanı kurallarını kendiliğinden getiriyor.</li>
-        <li><b>{{agentDocs}} referans doküman yalnızca bir skill istediğinde açılıyor</b> — stack
-          başına komut tablosu, kesintisiz migration rehberi, bağımlılık denetimi kılavuzu. Oturum
-          boyunca taşınmıyor; gerektiğinde bir kez okunuyor.</li>
-        <li><b>Küçük işler keşif adımını hiç çalıştırmıyor</b> — on satırın altındaki tek dosyalık
-          bir düzenlemede boot dizisi yok: manifest okuması yok, config taraması yok, mimari
-          tespiti yok.</li>
-        <li><b>Doğrulama hedefli, okuma ise devredilmiş</b> — tüm suite yerine değişen şeyin testi;
-          okuma yükü ağır taramalar da kendi bağlam penceresi olan alt ajanlara gidiyor, geriye
-          yalnızca sonuç dönüyor.</li>
-      </ul>
     </div>
   </div>
 </section>
@@ -259,12 +196,21 @@
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow">04 — Kurulum</p>
-      <h2>Üç satır, Claude Code'un içine yazılıyor.</h2>
+      <h2>Aracını seç. Her biri birkaç satır.</h2>
     </div>
 
-    <div class="install">
-      <div class="reveal">
-        <p class="badge">Önerilen</p>
+    <div class="install reveal">
+      <input class="visually-hidden" type="radio" name="tool" id="tool-claude" checked>
+      <input class="visually-hidden" type="radio" name="tool" id="tool-codex">
+      <input class="visually-hidden" type="radio" name="tool" id="tool-agy">
+
+      <div class="tabs" role="group" aria-label="Aracını seç">
+        <label for="tool-claude">Claude Code</label>
+        <label for="tool-codex">Codex</label>
+        <label for="tool-agy">Antigravity</label>
+      </div>
+
+      <div class="tool tool--claude">
         <figure class="term">
           <figcaption class="term-bar"><span class="term-dots" aria-hidden="true"><i></i></span> claude — plugin kurulumu</figcaption>
           <ol class="steps">
@@ -278,36 +224,14 @@
           </li>
           <li>
             <code>/kit-setup</code>
-            <span>Bir plugin'in yapısal olarak yazamadığı iki şeyi yazar: yola göre yüklenen
-              kurallar ve izin kuralları. Ne yapacağını önce gösterir, onayını bekler ve
-              dokunduğu her şeyin yedeğini alır.</span>
+            <span>Bir plugin'in yazamadığı yola göre kuralları ve izin kurallarını yazar. Ne yapacağını gösterir, onay bekler, dokunduğu her şeyi yedekler.</span>
           </li>
           </ol>
         </figure>
-        <p class="note install-note">
-          Claude Code'u yeniden başlat, sonra <code>/kit-doctor</code> ile her parçanın yerine
-          oturduğunu doğrula. Güncellemeler <code>/plugin marketplace update</code> ile geliyor.
-        </p>
+        <p class="note install-note">Claude Code'u yeniden başlat, sonra <code>/kit-doctor</code> çalıştır. Güncellemeler <code>/plugin marketplace update</code> ile gelir.</p>
       </div>
 
-      <div class="alt reveal">
-        <h3>Ya da dosyaları kendin kur</h3>
-        <p class="note">Node.js 18 veya üzeri, bağımlılık yok.</p>
-        <pre><code>git clone {{repoUrl}}.git
-cd senior-dev-kit
-node claude/scripts/install.mjs --dry-run
-node claude/scripts/install.mjs</code></pre>
-        <p class="note">
-          Elindeki hiçbir şey silinmiyor: protokol <code>CLAUDE.md</code> dosyana işaretler
-          arasına giriyor, deny kuralları <code>settings.json</code> ile birleştiriliyor ve üzerine
-          yazılan her şeyin önce yedeği alınıyor. İki yoldan birini seç, ikisini birden değil.
-        </p>
-      </div>
-    </div>
-    <div class="ports reveal">
-      <h3>Codex ve Antigravity'de de çalışıyor</h3>
-      <p class="note">İki plugin de her değişiklikte aynı kaynaklardan üretiliyor ve aynı kontrolden geçiyor.</p>
-      <div class="ports-grid">
+      <div class="tool tool--codex">
         <figure class="term">
           <figcaption class="term-bar"><span class="term-dots" aria-hidden="true"><i></i></span> codex — plugin kurulumu</figcaption>
           <ol class="steps">
@@ -317,27 +241,38 @@ node claude/scripts/install.mjs</code></pre>
           </li>
           <li>
             <code>codex plugin add senior-dev-kit@senior-dev-kit</code>
-            <span>Skill'leri, kuralları, preset'leri ve deny listesi koruma hook'unu kurar.</span>
+            <span>Skill'leri, kuralları, preset'leri ve koruma hook'unu kurar.</span>
           </li>
           <li>
             <code>$kit-setup</code>
-            <span>Yeni bir oturumda, <code>/hooks</code> içinde hook'lara güvendikten sonra: bir
-              Codex plugin'inin taşıyamadığı özel ajanları, komut kurallarını ve protokol bloğunu kurar.</span>
+            <span>Yeni bir oturumda, <code>/hooks</code> içinde hook'lara güvendikten sonra: plugin'in taşıyamadığı ajanları, komut kurallarını ve protokolü ekler.</span>
           </li>
           </ol>
         </figure>
+        <p class="note install-note">Güncellemek için: <code>codex plugin marketplace upgrade senior-dev-kit</code>, ardından <code>plugin add</code> satırı yeniden.</p>
+      </div>
+
+      <div class="tool tool--agy">
         <figure class="term">
           <figcaption class="term-bar"><span class="term-dots" aria-hidden="true"><i></i></span> agy — plugin kurulumu</figcaption>
           <ol class="steps">
           <li>
             <code>agy plugin install https://github.com/{{repoSlug}}/tree/main/antigravity</code>
-            <span>Tek komut, klonlama yok. Kurallar, ajanlar, skill'ler ve koruma hook'u
-              plugin'den yükleniyor; aynı komutu yeniden çalıştırmak günceller. Depo kökünü değil,
-              <code>antigravity</code> klasörünü ver.</span>
+            <span>Tek komut, klonlama yok. Kurallar, ajanlar, skill'ler ve koruma hook'u plugin'den yüklenir.</span>
           </li>
           </ol>
         </figure>
+        <p class="note install-note">Güncellemek için aynı komutu yeniden çalıştır. Depo kökünü değil, <code>antigravity</code> klasörünü ver.</p>
       </div>
+
+      <details class="alt">
+        <summary>Ya da Claude Code dosyalarını kendin kopyala</summary>
+        <pre><code>git clone {{repoUrl}}.git
+cd senior-dev-kit
+node claude/scripts/install.mjs --dry-run
+node claude/scripts/install.mjs</code></pre>
+        <p class="note">Node.js 18 veya üzeri, bağımlılık yok. Protokol <code>CLAUDE.md</code> dosyana işaretler arasına girer, deny kuralları <code>settings.json</code> ile birleştirilir, üzerine yazılan her şey önce yedeklenir. İki yoldan birini seç, ikisini birden değil.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -434,20 +369,11 @@ node claude/scripts/install.mjs</code></pre>
     <div class="gate">
       <div class="gate-copy reveal">
         <p>
-          Bu yüzden depo, bir test suite'inin normalde göremediği şeyleri denetliyor. Her
-          değişiklikte tutarlılık kontrolleri:
+          Bu yüzden depo, bir test paketinin normalde denetleyemediğini denetliyor: bu sayfadaki her
+          sayı diskten yeniden türetiliyor, her zaman yüklenen dosyaların satır bütçesi sabitleniyor,
+          her kuralın glob'ları iddia ettiği klasör yapılarına karşı sınanıyor ve kitin kendi
+          örnekleri çevresindeki metne göre puanlanıyor.
         </p>
-        <ul class="checks">
-          <li><b>Her sayıyı diskten yeniden türetiyor</b> — sayfanın en üstündeki rakamlar da
-            derleme anında aynı türetmeden geliyor.</li>
-          <li><b>Satır bütçesini sabitliyor</b>: her turda yüklenen üç dosyanın bağlam maliyeti
-            sessizce büyüyemiyor.</li>
-          <li><b>Her kuralın glob'larını sınıyor</b> — iddia ettiği düzenlere gerçekten ulaşıyor
-            mu diye.</li>
-          <li><b>Kitin kendi kod örneklerini notlandırıyor</b>: "asla PII loglama" maddesinin on
-            dokuz satır altında kullanıcı e-postası loglayan örnek yüzünden.</li>
-          <li><b>Kapıyı düşürüyor</b>: bir preset, bir kuralın emekli ettiği aracı önerirse.</li>
-        </ul>
         <p class="note">
           Bulgular kök nedenden kapatılıyor ve kapatan kontrol yazıya dökülüyor; böylece aynı sınıf
           fark edilmeden geri gelemiyor. Yöntemin tamamı bu. Sağdaki adım listesi bile, yanına elle
