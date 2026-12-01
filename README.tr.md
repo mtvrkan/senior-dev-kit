@@ -9,6 +9,95 @@ konfigürasyon kiti: **8 agent, 30 skill, 12 rule, 7 komut, 28 preset**. Aynı k
 
 🇬🇧 [English README](README.md) — kanonik sürüm; bu dosya onun çevirisidir.
 
+**Hızlı geçiş:** [Kurulum](#kurulum) · [Çözdüğü problem](#çözdüğü-problem) · [Kullanım](#kullanım) ·
+[Nasıl çalışır?](#nasıl-çalışır) · [Doğrulama](#doğrulama) · [Dokümantasyon](#dokümantasyon)
+
+---
+
+## Kurulum
+
+Kullandığın aracı seç ve bloğunu kopyala. Her yol `PATH` üzerinde **Node.js 18+** ister, çünkü
+kitin hook'ları `node` çalıştırır.
+
+| Araç | Nereye yazılır | Sonra |
+| --- | --- | --- |
+| [Claude Code](#claude-code) | Claude Code'un içine | yeniden başlat, sonra `/kit-doctor` |
+| [Codex](#codex) | terminale | Codex içinde tek seferlik iki adım |
+| [Antigravity](#antigravity) | terminale | yeni bir oturum başlat |
+
+### Claude Code
+
+Bu üç satırı Claude Code'un içine yazın:
+
+```text
+/plugin marketplace add mtvrkan/senior-dev-kit
+/plugin install senior-dev-kit@senior-dev-kit
+/kit-setup
+```
+
+Ardından Claude Code'u yeniden başlatıp kurulumu `/kit-doctor` ile doğrulayın.
+
+Üçüncü satır tek seferliktir ve yapısal bir nedenle vardır: Claude Code, dosya türüne göre
+yüklenen rule'ları ve izin kurallarını yalnızca ayar dizininizden okur; bir plugin oraya yazamaz.
+`/kit-setup` ne yapacağını önce gösterir, onayınızı bekler ve dokunduğu her şeyi yedekler.
+
+**Güncelleme:** `/plugin marketplace update` çalıştırın, ardından `/kit-setup`'ı yeniden
+çalıştırın, çünkü kopyaladığı rule'lar ve ayarlar plugin'le birlikte güncellenmez.
+
+**Plugin olmadan:** dosyaları kendi ayar dizininizde ister veya düzenlemek isterseniz klondan
+kurun. Bağımlılık yok; `--dry-run` satırı tam olarak neyin değişeceğini gösterir, son satır uygular:
+
+```bash
+git clone https://github.com/mtvrkan/senior-dev-kit.git
+cd senior-dev-kit
+node claude/scripts/install.mjs --dry-run
+node claude/scripts/install.mjs
+```
+
+Mevcut hiçbir şeyiniz yok edilmez: `~/.claude/CLAUDE.md` protokolü işaretler arasında alır,
+`settings.json`'a deny kuralları birleştirilir, üzerine yazılan her dosya önce yedeklenir.
+**Plugin'i ya da klonu kullanın, ikisini birden değil** — nedeni, bayraklar, tek-proje kurulumu ve
+kaldırma: [`docs/install.md`](docs/install.md).
+
+### Codex
+
+Bu iki komutu terminalde çalıştırın:
+
+```bash
+codex plugin marketplace add mtvrkan/senior-dev-kit
+codex plugin add senior-dev-kit@senior-dev-kit
+```
+
+Ardından yeni bir Codex oturumu açıp tek seferlik iki adımı yapın:
+
+1. `/hooks` — pluginin iki hook'unu inceleyip onaylayın.
+2. `$kit-setup` — `/kit-setup`'ın Codex'teki yazımı: bir Codex plugininin taşıyamadığı özel
+   ajanları, komut kurallarını ve protokol bloğunu kurar.
+
+**Güncelleme:** `codex plugin marketplace upgrade senior-dev-kit`, ardından `plugin add` satırını
+yeniden, sonra `$kit-setup`'ı (`/kit-setup`) çalıştırın. Skiller ve eski slash komutları
+Codex'te `$ad` ile çağrılır. Neyin neye karşılık geldiği ve kaldırma
+[`codex/README.md`](codex/README.md) içindedir.
+
+### Antigravity
+
+Bu tek komutu terminalde çalıştırın. Klon gerekmez; `agy` plugin klasörünü doğrudan GitHub'dan
+çeker:
+
+```bash
+agy plugin install https://github.com/mtvrkan/senior-dev-kit/tree/main/antigravity
+```
+
+Ardından yeni bir oturum başlatın. Ayrı bir kurulum adımı yoktur: kurallar, özel ajanlar, skiller ve
+yasak listesi guard hook'u plugin ile birlikte yüklenir.
+
+**Güncelleme:** aynı komutu yeniden çalıştırın. Komuta repo kökünü değil `antigravity` klasörünü
+verin — kök URL'de `agy` bunun yerine Claude Code plugin'ini dönüştürür ve o kopya protokolsüz,
+çalışmayan bir guard ile yüklenir. Antigravity'nin `/plugin` pazar yeri yalnızca Google'ın
+küratörlü kataloğunu listeler, kitin URL ile kurulmasının nedeni budur. Skiller ve eski slash
+komutları eğik çizgiyle çağrılır, örneğin `/bug-fix`. Neyin neye karşılık geldiği
+[`antigravity/README.md`](antigravity/README.md) içindedir.
+
 ---
 
 ## Çözdüğü problem
@@ -31,80 +120,6 @@ Bu kit, kıdemli bir takım arkadaşında olan ama modelde olmayan üç şeyi ek
 Kitin kendisi hakkındaki her iddia elle değil, `npm run check` ile doğrulanır.
 
 ---
-
-## Kurulum
-
-| Araç | Ne çalıştırırsın | Sonra |
-| --- | --- | --- |
-| Claude Code | aşağıdaki üç satır | `/kit-doctor` |
-| Codex | iki komut, [Codex](#codex) bölümünde | tek seferlik kurulum adımı |
-| Antigravity | tek komut, [Antigravity](#antigravity) bölümünde | hiçbir şey |
-
-Üç satır, hepsi Claude Code içinden:
-
-```text
-/plugin marketplace add mtvrkan/senior-dev-kit
-/plugin install senior-dev-kit@senior-dev-kit
-/kit-setup
-```
-
-Üçüncü satır tek seferliktir ve yapısal bir nedenle vardır: Claude Code, dosya türüne göre
-yüklenen rule'ları ve izin kurallarını yalnızca ayar dizininizden okur; bir plugin oraya yazamaz.
-`/kit-setup` ne yapacağını önce gösterir, onayınızı bekler ve dokunduğu her şeyi yedekler. Sonra
-Claude Code'u yeniden başlatıp `/kit-doctor` ile doğrulayın. Plugin'in hook'ları `node` çalıştırır;
-bu yüzden plugin de `PATH` üzerinde **Node.js 18+** ister.
-
-Kurulumun tamamı bu. Güncellemeler `/plugin marketplace update` ile gelir; ardından `/kit-setup`'ı
-yeniden çalıştırın, çünkü kopyaladığı rule'lar ve ayarlar plugin'le birlikte güncellenmez.
-
-Dosyaları kendi ayar dizininizde ister veya düzenlemek isterseniz — **Node.js 18+** gerekir,
-bağımlılık yok. `--dry-run` satırı tam olarak neyin değişeceğini gösterir; son satır uygular:
-
-```bash
-git clone https://github.com/mtvrkan/senior-dev-kit.git
-cd senior-dev-kit
-node claude/scripts/install.mjs --dry-run
-node claude/scripts/install.mjs
-```
-
-Mevcut hiçbir şeyiniz yok edilmez: `~/.claude/CLAUDE.md` protokolü işaretler arasında alır,
-`settings.json`'a deny kuralları birleştirilir, üzerine yazılan her dosya önce yedeklenir.
-**İkisini birden yapmayın** — bu konu, bayraklar, tek-proje kurulumu ve kaldırma:
-[`docs/install.md`](docs/install.md).
-
----
-
-## Codex
-
-Aynı kit, bu kaynaklardan [`codex/`](codex/README.md) klasörüne üretilen bir Codex plugini olarak da gelir:
-
-```bash
-codex plugin marketplace add mtvrkan/senior-dev-kit
-codex plugin add senior-dev-kit@senior-dev-kit
-```
-
-Yeni bir Codex oturumunda bir kereye mahsus iki adım kalır — pluginin hook'larına güvenmek ve bir
-Codex plugininin taşıyamadığı özel ajanları, komut kurallarını ve protokol bloğunu kurmak. İkisi de,
-neyin neye karşılık geldiği ve neyin taşınmadığıyla birlikte [`codex/README.md`](codex/README.md)
-içindedir. Skiller ve eski slash komutları orada `$ad` ile çağrılır. Güncellemek için
-`codex plugin marketplace upgrade senior-dev-kit`, ardından `plugin add` satırını yeniden çalıştırın.
-
-## Antigravity
-
-Aynı kit, [`antigravity/`](antigravity/README.md) klasörüne üretilen bir Antigravity plugini olarak da
-gelir. Tek komut, klon gerekmez — `agy` plugin klasörünü doğrudan GitHub'dan çeker:
-
-```bash
-agy plugin install https://github.com/mtvrkan/senior-dev-kit/tree/main/antigravity
-```
-
-Ardından yeni bir oturum başlatın. Ayrı bir kurulum adımı yoktur: kurallar, özel ajanlar, skiller ve
-yasak listesi guard hook'u plugin ile birlikte yüklenir. Aynı komutu yeniden çalıştırmak günceller.
-Komuta repo kökünü değil `antigravity` klasörünü verin — kök URL'de `agy` bunun yerine Claude Code
-plugin'ini dönüştürür ve o kopya protokolsüz, çalışmayan bir guard ile yüklenir. Antigravity'nin
-`/plugin` pazar yeri yalnızca Google'ın küratörlü kataloğunu listeler, kitin URL ile kurulmasının
-nedeni budur. Neyin neye karşılık geldiği [`antigravity/README.md`](antigravity/README.md) içindedir.
-Skiller ve eski slash komutları eğik çizgiyle çağrılır, örneğin `/bug-fix`.
 
 ## Kullanım
 

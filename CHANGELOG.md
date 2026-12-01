@@ -27,12 +27,22 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this p
 - Dependabot opens at most one grouped devDependency PR a month and no longer proposes GitHub
   Actions bumps, which are maintained by hand; security alerts and security updates are on. [2026-12-01]
 - Dev dependency markdownlint 0.41.1 → 0.42.2; the docs lint clean under it. [2026-12-01]
+- Landing page redesigned: frosted-glass surfaces over soft colour, a sticky glass header with a
+  GitHub link, split section headings, a trust list under the hero, counters that count up as
+  they scroll into view, and a footer with a call to action plus product, resource and project
+  links. Blur is limited to the header so scrolling stays smooth. The page still runs no
+  JavaScript, makes no external requests, and takes every count from the kit at build time.
+  [2026-12-01]
 - The landing page covers Codex and Antigravity: install steps for both, the corrected manual
   install path, and an agent description that no longer miscounts the implementers; both
   READMEs open the install section with a one-table summary per tool. [2026-12-01]
 - The landing page is simpler: one install tab per tool, the manual install folded away, the
   route examples and two repeated bullet lists removed, and the compare switch no longer wraps
   its label onto two lines. [2026-12-01]
+- Both READMEs open with the install: a jump-to line under the intro, then one subsection per
+  tool (Claude Code, Codex, Antigravity) that starts with the copy-paste commands and says what to
+  do next. Codex's two one-time steps are listed in the README instead of only in
+  `codex/README.md`. [2026-12-01]
 
 ## [2.0.1] — 2026-12-01
 

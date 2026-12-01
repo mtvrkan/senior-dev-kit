@@ -1020,7 +1020,7 @@ if (existsSync(join(ROOT, 'scripts/install.mjs')) && existsSync(join(ROOT, 'scri
 // what keeps the check from degenerating into "ignore anything unrecognised".
 const CLAUDE_CODE_BUILTIN_COMMANDS = new Set([
   'plugin', 'reload-plugins', 'compact', 'clear', 'config', 'effort', 'mcp', 'agents', 'help',
-  'init', 'review', 'model', 'memory', 'doctor', 'permissions', 'context', 'cost',
+  'init', 'review', 'model', 'memory', 'doctor', 'permissions', 'context', 'cost', 'hooks',
 ])
 if (existsSync(join(ROOT, 'skills')) && existsSync(join(ROOT, 'commands'))) {
   const installable = new Set([

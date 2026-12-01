@@ -9,6 +9,96 @@ kit also runs in [Codex](#codex) and [Antigravity](#antigravity), generated from
 
 🇹🇷 [Türkçe README](README.tr.md)
 
+**Jump to:** [Install](#install) · [The problem it solves](#the-problem-it-solves) ·
+[Usage](#usage) · [What you get](#what-you-get) · [How it works](#how-it-works) ·
+[Verifying it](#verifying-it) · [Documentation](#documentation)
+
+---
+
+## Install
+
+Pick the tool you use and copy its block. Every route needs **Node.js 18+** on your `PATH`,
+because the kit's hooks run `node`.
+
+| Tool | Where you type it | After that |
+| --- | --- | --- |
+| [Claude Code](#claude-code) | inside Claude Code | restart, then `/kit-doctor` |
+| [Codex](#codex) | in a terminal | two one-time steps in Codex |
+| [Antigravity](#antigravity) | in a terminal | start a new session |
+
+### Claude Code
+
+Type these three lines inside Claude Code:
+
+```text
+/plugin marketplace add mtvrkan/senior-dev-kit
+/plugin install senior-dev-kit@senior-dev-kit
+/kit-setup
+```
+
+Then restart Claude Code and run `/kit-doctor` to confirm the install.
+
+The third line is a one-time step, and it exists for a structural reason: Claude Code loads
+path-scoped rules and permission rules only from your settings directory, and a plugin is not
+allowed to write there. `/kit-setup` shows you exactly what it will do, waits for a yes, and
+backs up anything it touches.
+
+**Update:** run `/plugin marketplace update`, then `/kit-setup` again, because the rules and
+settings it copied do not update with the plugin.
+
+**Without the plugin:** if you prefer the files in your own settings directory, or want to edit
+them, install from a clone. No dependencies; the `--dry-run` line shows exactly what would change
+and the last line does it:
+
+```bash
+git clone https://github.com/mtvrkan/senior-dev-kit.git
+cd senior-dev-kit
+node claude/scripts/install.mjs --dry-run
+node claude/scripts/install.mjs
+```
+
+Nothing you already had is destroyed: your `~/.claude/CLAUDE.md` gets the protocol inside
+markers, your `settings.json` gets the deny rules merged in, and anything overwritten is backed
+up first. **Use the plugin or the clone, not both** — [`docs/install.md`](docs/install.md)
+covers why, the flags, per-project installs, and uninstalling.
+
+### Codex
+
+Run these two commands in a terminal:
+
+```bash
+codex plugin marketplace add mtvrkan/senior-dev-kit
+codex plugin add senior-dev-kit@senior-dev-kit
+```
+
+Then open a new Codex session and do the two one-time steps:
+
+1. `/hooks` — review and trust the plugin's two hooks.
+2. `$kit-setup` — Codex's spelling of `/kit-setup`: installs the custom agents, command rules
+   and protocol block a Codex plugin cannot carry.
+
+**Update:** run `codex plugin marketplace upgrade senior-dev-kit`, then the `plugin add` line
+again, then `$kit-setup` (`/kit-setup`). Skills and former slash commands are invoked as `$name`
+in Codex. What maps to what, and how to remove it, is in [`codex/README.md`](codex/README.md).
+
+### Antigravity
+
+Run this one command in a terminal. No clone is needed; `agy` fetches the plugin folder straight
+from GitHub:
+
+```bash
+agy plugin install https://github.com/mtvrkan/senior-dev-kit/tree/main/antigravity
+```
+
+Then start a new session. There is no setup step: the rules, custom agents, skills and the
+deny-list guard hook all load from the plugin.
+
+**Update:** run the same command again. Give it the `antigravity` folder, not the repository
+root — the root URL makes `agy` convert the Claude Code plugin instead, which loads without the
+protocol or a working guard. Antigravity's `/plugin` marketplace lists only Google's curated
+catalog, which is why the kit installs by URL. Skills and former slash commands are invoked with
+a slash, e.g. `/bug-fix`. What maps to what is in [`antigravity/README.md`](antigravity/README.md).
+
 ---
 
 ## The problem it solves
@@ -31,80 +121,6 @@ This kit adds the three things a senior teammate has and a fresh model does not:
 Everything the kit claims about itself is verified by `npm run check`, not by hand.
 
 ---
-
-## Install
-
-| Tool | What you run | Then |
-| --- | --- | --- |
-| Claude Code | three lines, below | `/kit-doctor` |
-| Codex | two commands, in [Codex](#codex) | one setup step |
-| Antigravity | one command, in [Antigravity](#antigravity) | nothing |
-
-Three lines, all typed inside Claude Code:
-
-```text
-/plugin marketplace add mtvrkan/senior-dev-kit
-/plugin install senior-dev-kit@senior-dev-kit
-/kit-setup
-```
-
-The third line is a one-time step, and it exists for a structural reason: Claude Code loads
-path-scoped rules and permission rules only from your settings directory, and a plugin is not
-allowed to write there. `/kit-setup` shows you exactly what it will do, waits for a yes, and
-backs up anything it touches. Then restart Claude Code and run `/kit-doctor` to confirm. The
-plugin's hooks run `node`, so it too needs **Node.js 18+** on your `PATH`.
-
-That's the whole install. Updates come from `/plugin marketplace update`; run `/kit-setup` again
-afterwards, because the rules and settings it copied do not update with the plugin.
-
-Prefer the files in your own settings directory, or want to edit them? Requires **Node.js 18+**,
-no dependencies. The `--dry-run` line shows exactly what would change; the last line does it:
-
-```bash
-git clone https://github.com/mtvrkan/senior-dev-kit.git
-cd senior-dev-kit
-node claude/scripts/install.mjs --dry-run
-node claude/scripts/install.mjs
-```
-
-Nothing you already had is destroyed: your `~/.claude/CLAUDE.md` gets the protocol inside
-markers, your `settings.json` gets the deny rules merged in, and anything overwritten is backed
-up first. **Don't do both** — [`docs/install.md`](docs/install.md) covers that, the flags,
-per-project installs, and uninstalling.
-
----
-
-## Codex
-
-The same kit ships as a Codex plugin, generated from these sources into [`codex/`](codex/README.md):
-
-```bash
-codex plugin marketplace add mtvrkan/senior-dev-kit
-codex plugin add senior-dev-kit@senior-dev-kit
-```
-
-Two one-time steps follow in a new Codex session — trusting the plugin's hooks, and installing the
-custom agents, command rules and protocol block a Codex plugin cannot carry. Both, plus what maps
-to what and what does not carry over, are in [`codex/README.md`](codex/README.md). Skills and
-former slash commands are invoked as `$name` there. To update, run `codex plugin marketplace upgrade
-senior-dev-kit`, then the `plugin add` line again.
-
-## Antigravity
-
-The same kit also ships as an Antigravity plugin, generated into [`antigravity/`](antigravity/README.md).
-One command, no clone — `agy` fetches the plugin folder straight from GitHub:
-
-```bash
-agy plugin install https://github.com/mtvrkan/senior-dev-kit/tree/main/antigravity
-```
-
-Start a new session afterwards. There is no setup step: the rules, custom agents, skills and the
-deny-list guard hook all load from the plugin. Running the same command again updates it. Give it
-the `antigravity` folder, not the repository root — the root URL makes `agy` convert the Claude Code
-plugin instead, which loads without the protocol or a working guard. Antigravity's `/plugin`
-marketplace lists only Google's curated catalog, which is why the kit installs by URL. What maps to
-what is in [`antigravity/README.md`](antigravity/README.md). Skills and former slash commands are
-invoked with a slash, e.g. `/bug-fix`.
 
 ## Usage
 
