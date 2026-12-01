@@ -1,17 +1,34 @@
-# Senior Dev Kit
+<p align="center">
+  <a href="https://senior.mtvrkan.com/"><img src="https://senior.mtvrkan.com/og.png" alt="Senior Dev Kit — turn your AI coding agent into a senior engineering team" width="100%"></a>
+</p>
 
-[![CI](https://github.com/mtvrkan/senior-dev-kit/actions/workflows/repo-ci.yml/badge.svg)](https://github.com/mtvrkan/senior-dev-kit/actions/workflows/repo-ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+<h1 align="center">Senior Dev Kit</h1>
 
-A Claude Code configuration kit that makes the assistant behave like a senior engineering team
-instead of an eager junior: **8 agents, 30 skills, 12 rules, 7 commands, 28 presets**. The same
-kit also runs in [Codex](#codex) and [Antigravity](#antigravity), generated from these sources.
+<p align="center">
+  <strong>Turn your AI coding agent into a senior engineering team.</strong><br>
+  Written for Claude Code, with native plugins for Codex and Antigravity.
+</p>
 
-🇹🇷 [Türkçe README](README.tr.md)
+<p align="center">
+  <a href="https://github.com/mtvrkan/senior-dev-kit/actions/workflows/repo-ci.yml"><img src="https://github.com/mtvrkan/senior-dev-kit/actions/workflows/repo-ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/mtvrkan/senior-dev-kit/releases"><img src="https://img.shields.io/github/v/release/mtvrkan/senior-dev-kit" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/Node.js-18%2B-339933" alt="Node.js 18+">
+</p>
 
-**Jump to:** [Install](#install) · [The problem it solves](#the-problem-it-solves) ·
-[Usage](#usage) · [What you get](#what-you-get) · [How it works](#how-it-works) ·
-[Verifying it](#verifying-it) · [Documentation](#documentation)
+<p align="center">
+  <a href="https://senior.mtvrkan.com/">Website</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#what-you-get">What you get</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#verifying-it">Verifying it</a> ·
+  <a href="README.tr.md">🇹🇷 Türkçe</a>
+</p>
+
+Out of the box, a coding agent works like an eager junior. This kit makes it behave like a senior
+engineering team instead: **8 agents, 30 skills, 12 rules, 7 commands, 28 presets**. The same kit
+also runs in [Codex](#codex) and [Antigravity](#antigravity), generated from these sources.
 
 ---
 
@@ -202,8 +219,13 @@ consistency* tests. They prove the documentation matches the files on disk — t
 stale, no path is dead, no rule is claimed in one place and missing in another. **They do not
 measure whether the kit improves the model's output.** Nothing that ships green in CI does.
 
-Two steps measure behavior instead, and both are opt-in because they cost API credits. The first
-line is the bash form; the second is PowerShell, which has no inline prefix form:
+Three steps measure behavior instead. They are opt-in, because they cost API credits or need a
+logged-in CLI. Open each one for its method, its commands and the latest measured result.
+
+<details>
+<summary><strong>Routing eval</strong> — does the routing table send each request to the right agent?</summary>
+
+The first line is the bash form; the second is PowerShell, which has no inline prefix form:
 
 ```text
 RUN_ROUTING_EVAL=1 npm run routing-eval
@@ -243,7 +265,12 @@ suite on disk, which is how a previous number went stale: it was measured before
 added, and the re-run that caught up found two routes the updated table had broken. One run on one
 model version; re-run it yourself if you want it fresh.
 
-The second measurement covers the rules themselves. `behavior-eval` puts twenty decisions in
+</details>
+
+<details>
+<summary><strong>Behavior eval</strong> — do the rules change the model's decisions?</summary>
+
+`behavior-eval` puts twenty decisions in
 forced-choice form — escalate or edit a JWT lifetime, log the email or an opaque id, ask for a
 design direction or ship the default, delete the failing test or fix the code — and runs the same
 A/B: **control** with no kit context, **treatment** with the rule files that are supposed to
@@ -283,13 +310,10 @@ request. The qualifier now sits beside the procedures, in that file and in `600-
 had the same shape and had never been measured for it; `check-consistency` derives the obligation
 from `ESCALATE TO:` appearing in a rule file at all. The recording above is a later re-run still, forced when the always-loaded protocol gained a rule this suite reads.
 
-Both recordings carry a `context_digest` — a fingerprint of exactly what the treatment arm read,
-`ROUTING.md` and the agent descriptions for one suite, the prompts and their rule files for the
-other. Change any of it and `check-consistency` fails until the A/B is re-run, because a score
-measured against a document that has since been rewritten is not a weaker number, it is a wrong
-one. A weekly workflow ([`.github/workflows/live-evals.yml`](.github/workflows/live-evals.yml))
-runs both suites live only in a repository that has an `ANTHROPIC_API_KEY` secret. Without one it
-skips, says so in its log, and still shows a green tick. The recordings above come from local runs.
+</details>
+
+<details>
+<summary><strong>Port eval</strong> — do the Codex and Antigravity plugins carry the rules?</summary>
 
 The Codex and Antigravity plugins have their own check, `port-eval`. It runs against the copies
 installed in your home, not the sources, and does four things:
@@ -324,6 +348,16 @@ $env:RUN_PORT_EVAL=1; npm run port-eval
   - Run `port-eval` from a normal terminal. Started from inside another agent's sandboxed shell,
     Codex 0.172.0 could not launch any plugin hook: it marked each one `Failed` and carried on
     without them. `port-eval` reports that case as an environment error instead of scoring it.
+
+</details>
+
+Both recordings carry a `context_digest` — a fingerprint of exactly what the treatment arm read,
+`ROUTING.md` and the agent descriptions for one suite, the prompts and their rule files for the
+other. Change any of it and `check-consistency` fails until the A/B is re-run, because a score
+measured against a document that has since been rewritten is not a weaker number, it is a wrong
+one. A weekly workflow ([`.github/workflows/live-evals.yml`](.github/workflows/live-evals.yml))
+runs both suites live only in a repository that has an `ANTHROPIC_API_KEY` secret. Without one it
+skips, says so in its log, and still shows a green tick. The recordings above come from local runs.
 
 Still no A/B behind the skills or the presets, and no before/after on code quality. If you are
 deciding whether to adopt this kit, weigh it accordingly.

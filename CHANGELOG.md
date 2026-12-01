@@ -43,6 +43,15 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this p
   tool (Claude Code, Codex, Antigravity) that starts with the copy-paste commands and says what to
   do next. Codex's two one-time steps are listed in the README instead of only in
   `codex/README.md`. [2026-12-01]
+- Both READMEs open with the social card as a banner, a centred title and tagline, release,
+  licence and Node.js badges, and a link row to the website and the main sections. The three
+  eval write-ups (routing, behavior, port) fold into expandable sections, so the page stays
+  scannable without losing a word. [2026-12-01]
+- The landing page leads with what the kit is for: "Turn your AI coding agent into a senior
+  engineering team", with the intro, page title, footer call to action and image alt text
+  rewritten to match in both languages. The social cards follow the redesign on a dark
+  background: glass over soft colour, the brand-gradient headline, the guard terminal from the
+  hero, and the main counts. [2026-12-01]
 
 ## [2.0.1] — 2026-12-01
 

@@ -1,16 +1,33 @@
-# Senior Dev Kit
+<p align="center">
+  <a href="https://senior.mtvrkan.com/tr.html"><img src="https://senior.mtvrkan.com/og.tr.png" alt="Senior Dev Kit — yapay zekâ ajanını kıdemli bir mühendislik ekibine dönüştür" width="100%"></a>
+</p>
 
-[![CI](https://github.com/mtvrkan/senior-dev-kit/actions/workflows/repo-ci.yml/badge.svg)](https://github.com/mtvrkan/senior-dev-kit/actions/workflows/repo-ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+<h1 align="center">Senior Dev Kit</h1>
 
-Claude Code'u hevesli bir junior yerine kıdemli bir mühendislik takımı gibi davrandıran
-konfigürasyon kiti: **8 agent, 30 skill, 12 rule, 7 komut, 28 preset**. Aynı kit, bu kaynaklardan
-üretilerek [Codex](#codex) ve [Antigravity](#antigravity) içinde de çalışır.
+<p align="center">
+  <strong>Yapay zekâ ajanını kıdemli bir mühendislik ekibine dönüştür.</strong><br>
+  Claude Code için yazıldı; Codex ve Antigravity için yerel plugin'leri var.
+</p>
 
-🇬🇧 [English README](README.md) — kanonik sürüm; bu dosya onun çevirisidir.
+<p align="center">
+  <a href="https://github.com/mtvrkan/senior-dev-kit/actions/workflows/repo-ci.yml"><img src="https://github.com/mtvrkan/senior-dev-kit/actions/workflows/repo-ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/mtvrkan/senior-dev-kit/releases"><img src="https://img.shields.io/github/v/release/mtvrkan/senior-dev-kit" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/Node.js-18%2B-339933" alt="Node.js 18+">
+</p>
 
-**Hızlı geçiş:** [Kurulum](#kurulum) · [Çözdüğü problem](#çözdüğü-problem) · [Kullanım](#kullanım) ·
-[Nasıl çalışır?](#nasıl-çalışır) · [Doğrulama](#doğrulama) · [Dokümantasyon](#dokümantasyon)
+<p align="center">
+  <a href="https://senior.mtvrkan.com/tr.html">Web sitesi</a> ·
+  <a href="#kurulum">Kurulum</a> ·
+  <a href="#kullanım">Kullanım</a> ·
+  <a href="#nasıl-çalışır">Nasıl çalışır?</a> ·
+  <a href="#doğrulama">Doğrulama</a> ·
+  <a href="README.md">🇬🇧 English</a> (kanonik sürüm; bu dosya onun çevirisidir)
+</p>
+
+Kutudan çıktığı hâliyle bir kodlama ajanı hevesli bir junior gibi çalışır. Bu kit onu kıdemli bir
+mühendislik ekibi gibi davrandırır: **8 agent, 30 skill, 12 rule, 7 komut, 28 preset**. Aynı kit, bu
+kaynaklardan üretilerek [Codex](#codex) ve [Antigravity](#antigravity) içinde de çalışır.
 
 ---
 
@@ -201,8 +218,13 @@ Dokümantasyonun diskteki dosyalarla eşleştiğini kanıtlar — hiçbir sayın
 hiçbir kuralın bir yerde iddia edilip başka yerde eksik olmadığını. **Kitin modelin çıktısını
 iyileştirip iyileştirmediğini ölçmezler.** CI'da yeşil geçen hiçbir şey bunu ölçmüyor.
 
-Davranışı ölçen iki adım var ve ikisi de API kredisi harcadığı için opt-in. İlk satır bash biçimi;
-ikincisi PowerShell, onda satır içi ön ek yok:
+Davranışı ölçen üç adım var. API kredisi harcadıkları ya da oturum açılmış bir CLI istedikleri için
+opt-in. Yöntem, komutlar ve son ölçülen sonuç için her birini aç.
+
+<details>
+<summary><strong>Routing eval</strong> — yönlendirme tablosu her isteği doğru ajana gönderiyor mu?</summary>
+
+İlk satır bash biçimi; ikincisi PowerShell, onda satır içi ön ek yok:
 
 ```text
 RUN_ROUTING_EVAL=1 npm run routing-eval
@@ -242,7 +264,12 @@ skor iddia ederse — ya da kayıtlı koşu diskteki süiti tarif etmeyi bırak�
 kapatan yeni koşu, güncellenmiş tablonun bozduğu iki rotayı ortaya çıkardı. Tek model sürümünde tek
 koşu; taze istiyorsan kendin çalıştır.
 
-İkinci ölçüm, kuralların kendisi için: `behavior-eval`, zorunlu-seçim biçiminde yirmi karar
+</details>
+
+<details>
+<summary><strong>Behavior eval</strong> — kurallar modelin kararlarını değiştiriyor mu?</summary>
+
+`behavior-eval`, zorunlu-seçim biçiminde yirmi karar
 sorar (korumalı alanda escalate ediyor mu, PII logluyor mu, yön kaydı yokken soruyor mu, testi mi
 siliyor kodu mu düzeltiyor) ve aynı A/B'yi kurar — **kontrol** hiç kit bağlamı yok, **tedavi** o
 kararı üretmesi gereken kural dosyaları eklenmiş. Her kural dosyasının en az bir prompt tarafından
@@ -282,13 +309,10 @@ dosyada hem de aynı şekle sahip olup bunun için hiç ölçülmemiş `600-devo
 bu zorunluluğu, bir kural dosyasında `ESCALATE TO:` geçmesinden türetiyor. Yukarıdaki kayıt ise
 daha da sonraki bir yeniden koşu: always-loaded protokol, bu süitin okuduğu bir kural kazandı.
 
-Her iki kayıt da bir `context_digest` taşıyor: tedavi kolunun tam olarak neyi okuduğunun parmak
-izi — bir süitte `ROUTING.md` ve ajan açıklamaları, diğerinde prompt'lar ve kural dosyaları.
-Bunlardan biri değişirse A/B yeniden koşulana kadar `check-consistency` kırmızıya döner; çünkü
-sonradan yeniden yazılmış bir dokümana karşı ölçülmüş puan, daha zayıf bir sayı değil, yanlış bir
-sayıdır. Haftalık bir iş akışı ([`.github/workflows/live-evals.yml`](.github/workflows/live-evals.yml))
-iki süiti yalnız `ANTHROPIC_API_KEY` secret'ı tanımlı bir depoda canlı koşturur. Secret yoksa
-atlar, bunu kaydında yazar ve yine yeşil görünür. Yukarıdaki kayıtlar yerel koşulardan gelir.
+</details>
+
+<details>
+<summary><strong>Port eval</strong> — Codex ve Antigravity plugin'leri kuralları taşıyor mu?</summary>
 
 Codex ve Antigravity plugin'lerinin kendi kontrolü var: `port-eval`. Kaynaklara değil, senin
 home dizinine kurulu kopyalara karşı koşar ve dört şey yapar:
@@ -324,6 +348,16 @@ $env:RUN_PORT_EVAL=1; npm run port-eval
   - `port-eval`'i normal bir terminalden çalıştır. Başka bir ajanın korumalı kabuğunun içinden
     başlatılan Codex 0.172.0 hiçbir plugin hook'unu başlatamadı: her birini `Failed` diye işaretledi
     ve onlarsız devam etti. `port-eval` bu durumu puanlamıyor, ortam hatası olarak bildiriyor.
+
+</details>
+
+Her iki kayıt da bir `context_digest` taşıyor: tedavi kolunun tam olarak neyi okuduğunun parmak
+izi — bir süitte `ROUTING.md` ve ajan açıklamaları, diğerinde prompt'lar ve kural dosyaları.
+Bunlardan biri değişirse A/B yeniden koşulana kadar `check-consistency` kırmızıya döner; çünkü
+sonradan yeniden yazılmış bir dokümana karşı ölçülmüş puan, daha zayıf bir sayı değil, yanlış bir
+sayıdır. Haftalık bir iş akışı ([`.github/workflows/live-evals.yml`](.github/workflows/live-evals.yml))
+iki süiti yalnız `ANTHROPIC_API_KEY` secret'ı tanımlı bir depoda canlı koşturur. Secret yoksa
+atlar, bunu kaydında yazar ve yine yeşil görünür. Yukarıdaki kayıtlar yerel koşulardan gelir.
 
 Skill'lerin ve preset'lerin arkasında hâlâ A/B yok, kod kalitesinde öncesi/sonrası ölçümü yok. Bu
 kiti benimseyip benimsememeye karar veriyorsan buna göre tart.
