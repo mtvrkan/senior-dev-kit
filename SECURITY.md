@@ -36,8 +36,17 @@ surfaces are:
   | `claude/scripts/hooks/require-agent-model.mjs` | `PreToolUse` hook on every `Agent`/`Task` call: reads the call from stdin and denies it when a built-in subagent type omits `model` | the **plugin** install, or the copy install's default `settings` component (skipped when the plugin is enabled) |
   | `claude/scripts/statusline.mjs` | Claude Code's status line, on every refresh: reads the session JSON from stdin and runs `git rev-parse` for the branch name | the copy install's `statusline` component only — opt-in, never part of the default set |
 
-  The `PreToolUse` hook only ever denies an `Agent`/`Task` call; nothing in this kit intercepts
-  any other tool call.
+  The `PreToolUse` hook only ever denies an `Agent`/`Task` call; nothing in the Claude Code plugin
+  intercepts any other tool call.
+- **The Codex and Antigravity guards.** Both generated plugins register `scripts/guard.mjs` as a
+  `PreToolUse` hook on every tool call. It reads only the call and its own `hooks/guard-data.json`
+  (the same deny list as `claude/settings-template.json`), never writes to disk or reaches the
+  network, and answers deny, ask, or nothing. Before matching it reduces a command to its plain
+  spelling — spacing, quotes, `cd`, `$(…)`, `eval`, inline interpreter code, input redirects, shell
+  globs, git's global options — and on macOS and Windows compares paths without regard to case. It
+  is a parser for common shell forms, not a sandbox: a command assembled at runtime (variables
+  joined into a path, decoded code) still gets through, and the always-loaded rules remain the
+  primary control. Both guards also refuse writes into their own plugin directory.
 
 Out of scope:
 

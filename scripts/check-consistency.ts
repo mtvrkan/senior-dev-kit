@@ -739,9 +739,10 @@ if (existsSync(join(ROOT, 'scripts', 'run-checks.ts')) && existsSync(join(ROOT, 
   // lives on the `site-src` branch so that installing the kit does not also download a
   // website. It runs in `.github/workflows/site.yml`, which checks out both branches —
   // and so does check 28 below, which is why that check reports when it scanned nothing.
-  // 'gen-codex' writes codex/ and .agents/plugins/marketplace.json — a generator like
-  // 'gen-docs'; its read-only half, 'check-codex', is the step the gate runs.
-  const EXCLUDED_FROM_GATE = ['check', 'deny-cost', 'setup', 'check-release', 'gen-docs', 'gen-site', 'gen-og', 'site-check', 'gen-codex']
+  // 'gen-codex' writes codex/ and .agents/plugins/marketplace.json, 'gen-antigravity' writes
+  // antigravity/ — generators like 'gen-docs'; their read-only halves, 'check-codex' and
+  // 'check-antigravity', are the steps the gate runs.
+  const EXCLUDED_FROM_GATE = ['check', 'deny-cost', 'setup', 'check-release', 'gen-docs', 'gen-site', 'gen-og', 'site-check', 'gen-codex', 'gen-antigravity']
   const pkgScripts = Object.keys(JSON.parse(read('package.json')).scripts ?? {})
   const missingFromPkg = CHECK_STEPS.filter(step => !pkgScripts.includes(step))
   if (missingFromPkg.length > 0) {

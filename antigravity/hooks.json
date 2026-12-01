@@ -1,0 +1,16 @@
+{
+  "senior-dev-kit-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/guard.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

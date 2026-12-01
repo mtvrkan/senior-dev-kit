@@ -4,7 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Claude Code'u hevesli bir junior yerine kıdemli bir mühendislik takımı gibi davrandıran
-konfigürasyon kiti: **8 agent, 30 skill, 12 rule, 7 komut, 28 preset**.
+konfigürasyon kiti: **8 agent, 30 skill, 12 rule, 7 komut, 28 preset**. Aynı kit, bu kaynaklardan
+üretilerek [Codex](#codex) ve [Antigravity](#antigravity) içinde de çalışır.
 
 🇬🇧 [English README](README.md) — kanonik sürüm; bu dosya onun çevirisidir.
 
@@ -79,7 +80,25 @@ codex plugin add senior-dev-kit@senior-dev-kit
 Yeni bir Codex oturumunda bir kereye mahsus iki adım kalır — pluginin hook'larına güvenmek ve bir
 Codex plugininin taşıyamadığı özel ajanları, komut kurallarını ve protokol bloğunu kurmak. İkisi de,
 neyin neye karşılık geldiği ve neyin taşınmadığıyla birlikte [`codex/README.md`](codex/README.md)
-içindedir. Skiller ve eski slash komutları orada `$ad` ile çağrılır.
+içindedir. Skiller ve eski slash komutları orada `$ad` ile çağrılır. Güncellemek için
+`codex plugin marketplace upgrade senior-dev-kit`, ardından `plugin add` satırını yeniden çalıştırın.
+
+## Antigravity
+
+Aynı kit, [`antigravity/`](antigravity/README.md) klasörüne üretilen bir Antigravity plugini olarak da
+gelir. Tek komut, klon gerekmez — `agy` plugin klasörünü doğrudan GitHub'dan çeker:
+
+```bash
+agy plugin install https://github.com/mtvrkan/senior-dev-kit/tree/main/antigravity
+```
+
+Ardından yeni bir oturum başlatın. Ayrı bir kurulum adımı yoktur: kurallar, özel ajanlar, skiller ve
+yasak listesi guard hook'u plugin ile birlikte yüklenir. Aynı komutu yeniden çalıştırmak günceller.
+Komuta repo kökünü değil `antigravity` klasörünü verin — kök URL'de `agy` bunun yerine Claude Code
+plugin'ini dönüştürür ve o kopya protokolsüz, çalışmayan bir guard ile yüklenir. Antigravity'nin
+`/plugin` pazar yeri yalnızca Google'ın küratörlü kataloğunu listeler, kitin URL ile kurulmasının
+nedeni budur. Neyin neye karşılık geldiği [`antigravity/README.md`](antigravity/README.md) içindedir.
+Skiller ve eski slash komutları eğik çizgiyle çağrılır, örneğin `/bug-fix`.
 
 ## Kullanım
 
@@ -152,7 +171,7 @@ türetilir. Tek komut:
 npm run check
 ```
 
-Şu an: 486/486 test geçiyor (77 suites). `routing-eval` yönlendirme tablosunu 37 gerçekçi isteği
+Şu an: 503/503 test geçiyor (79 suites). `routing-eval` yönlendirme tablosunu 37 gerçekçi isteği
 ile sabitler, `check-consistency` bu dosyadaki elle yazılmış her sayıyı yeniden türetir,
 `check-plugin` ise plugin manifestlerinin diskteki bileşenlerle hâlâ eşleştiğini doğrular.
 

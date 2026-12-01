@@ -4,7 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A Claude Code configuration kit that makes the assistant behave like a senior engineering team
-instead of an eager junior: **8 agents, 30 skills, 12 rules, 7 commands, 28 presets**.
+instead of an eager junior: **8 agents, 30 skills, 12 rules, 7 commands, 28 presets**. The same
+kit also runs in [Codex](#codex) and [Antigravity](#antigravity), generated from these sources.
 
 🇹🇷 [Türkçe README](README.tr.md)
 
@@ -79,7 +80,25 @@ codex plugin add senior-dev-kit@senior-dev-kit
 Two one-time steps follow in a new Codex session — trusting the plugin's hooks, and installing the
 custom agents, command rules and protocol block a Codex plugin cannot carry. Both, plus what maps
 to what and what does not carry over, are in [`codex/README.md`](codex/README.md). Skills and
-former slash commands are invoked as `$name` there.
+former slash commands are invoked as `$name` there. To update, run `codex plugin marketplace upgrade
+senior-dev-kit`, then the `plugin add` line again.
+
+## Antigravity
+
+The same kit also ships as an Antigravity plugin, generated into [`antigravity/`](antigravity/README.md).
+One command, no clone — `agy` fetches the plugin folder straight from GitHub:
+
+```bash
+agy plugin install https://github.com/mtvrkan/senior-dev-kit/tree/main/antigravity
+```
+
+Start a new session afterwards. There is no setup step: the rules, custom agents, skills and the
+deny-list guard hook all load from the plugin. Running the same command again updates it. Give it
+the `antigravity` folder, not the repository root — the root URL makes `agy` convert the Claude Code
+plugin instead, which loads without the protocol or a working guard. Antigravity's `/plugin`
+marketplace lists only Google's curated catalog, which is why the kit installs by URL. What maps to
+what is in [`antigravity/README.md`](antigravity/README.md). Skills and former slash commands are
+invoked with a slash, e.g. `/bug-fix`.
 
 ## Usage
 
@@ -152,7 +171,7 @@ from disk by the test suite. One command:
 npm run check
 ```
 
-Currently: 486/486 tests passing (77 suites). `routing-eval` pins 37 realistic requests against
+Currently: 503/503 tests passing (79 suites). `routing-eval` pins 37 realistic requests against
 the routing table, `check-consistency` re-derives every hand-written number in this file, and
 `check-plugin` verifies the plugin manifests still match the components on disk.
 

@@ -13,7 +13,7 @@ import { realpathSync } from 'fs'
 // the gate at all because the dep-audit CI job was red for three transitive
 // advisories with nothing local reporting it — a CI job with no local
 // counterpart is a check you find out about after pushing.
-export const CHECK_STEPS = ['test', 'validate', 'link-check', 'consistency-check', 'docs-check', 'routing-eval', 'behavior-eval', 'check-plugin', 'check-codex', 'check-install', 'typecheck', 'lint', 'markdown-lint', 'audit']
+export const CHECK_STEPS = ['test', 'validate', 'link-check', 'consistency-check', 'docs-check', 'routing-eval', 'behavior-eval', 'check-plugin', 'check-codex', 'check-antigravity', 'check-ports', 'check-install', 'typecheck', 'lint', 'markdown-lint', 'audit']
 
 // A step whose green tick means less than it looks like says so in the summary. `routing-eval`
 // runs its static checks unconditionally but skips live routing scoring unless the `claude` CLI
@@ -29,6 +29,10 @@ export const STEP_NOTES: Record<string, string> = {
   // prompts and their context files are well-formed. Whether any rule changes a decision is the
   // live arm, and the live arm is opt-in.
   'behavior-eval': 'static only — live scoring needs RUN_BEHAVIOR_EVAL=1 and the claude CLI',
+  // The only step that hands the generated ports to the agents themselves. It needs the codex
+  // and agy CLIs; on a machine without one it prints SKIPPED for that half, and the note keeps the
+  // tick from reading as "both installs were exercised".
+  'check-ports': 'installs only where the codex / agy CLIs exist — a missing CLI is skipped and says so',
   'check-install': 'copy installs only — where there is none it compares nothing, and says so in its own output',
 }
 

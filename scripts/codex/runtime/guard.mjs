@@ -5,19 +5,19 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import {
-  READ_VERBS,
-  WRITE_VERBS,
-  commandPatternToRegExp,
+  checkCommand,
+  checkPatch,
   compilePathPatterns,
   matchPath,
   patchPaths,
   pathForms,
   pathTokens,
-  redirectTargets,
+  protectRoots,
   splitSegments,
   tokenize,
-  verbOf,
 } from './lib.mjs'
+
+export { checkCommand, checkPatch }
 
 const SHELL_TOOLS = new Set(['bash', 'shell', 'exec_command', 'local_shell', 'unified_exec', 'powershell'])
 const PATCH_TOOLS = new Set(['apply_patch', 'edit', 'write'])
@@ -30,42 +30,6 @@ function deny(reason) {
       permissionDecisionReason: `Senior Dev Kit guard: ${reason.replace(/\.$/, "")}`,
     },
   }
-}
-
-export function checkCommand(command, cwd, data, home = homedir()) {
-  for (const pattern of data.commands) {
-    if (commandPatternToRegExp(pattern).test(command)) {
-      return `this command matches the kit's deny rule \`${pattern}\`. Do not retry it in another form; tell the user what you wanted to do and why.`
-    }
-  }
-  const read = compilePathPatterns(data.read, home)
-  const edit = compilePathPatterns(data.edit, home)
-  for (const segment of splitSegments(command)) {
-    const tokens = tokenize(segment)
-    const { verb, rest } = verbOf(tokens)
-    if (READ_VERBS.has(verb)) {
-      for (const token of pathTokens(rest)) {
-        const hit = matchPath(read, pathForms(token, cwd, home))
-        if (hit) return `reading \`${token}\` is blocked by the kit's deny rule \`${hit}\` (credentials, lockfiles and build output are never read).`
-      }
-    }
-    const writes = redirectTargets(tokens)
-    if (WRITE_VERBS.has(verb)) writes.push(...pathTokens(rest))
-    for (const token of writes) {
-      const hit = matchPath(edit, pathForms(token, cwd, home))
-      if (hit) return `writing \`${token}\` is blocked by the kit's deny rule \`${hit}\`.`
-    }
-  }
-  return null
-}
-
-export function checkPatch(patch, cwd, data, home = homedir()) {
-  const edit = compilePathPatterns(data.edit, home)
-  for (const path of patchPaths(patch)) {
-    const hit = matchPath(edit, pathForms(path, cwd, home))
-    if (hit) return `editing \`${path}\` is blocked by the kit's deny rule \`${hit}\`.`
-  }
-  return null
 }
 
 export function candidatePaths(toolName, command) {
@@ -112,7 +76,8 @@ export function decide(payload, data, kitRoot, home = homedir()) {
   const isPatch = PATCH_TOOLS.has(toolName)
   if (!isPatch && !SHELL_TOOLS.has(toolName)) return null
 
-  const reason = isPatch ? checkPatch(command, cwd, data.deny, home) : checkCommand(command, cwd, data.deny, home)
+  const denied = protectRoots(data.deny, kitRoot)
+  const reason = isPatch ? checkPatch(command, cwd, denied, home) : checkCommand(command, cwd, denied, home)
   if (reason) return deny(reason)
 
   const hits = matchingRules(candidatePaths(toolName, command), cwd, data.rules, home)

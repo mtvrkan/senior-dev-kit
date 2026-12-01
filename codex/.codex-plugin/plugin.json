@@ -1,6 +1,6 @@
 {
   "name": "senior-dev-kit",
-  "version": "1.3.0",
+  "version": "2.0.0",
   "description": "Guard agents, auto-triggered skills and path-scoped rules that make Codex behave like a senior engineering team.",
   "author": {
     "name": "Mehmet Türkan",

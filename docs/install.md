@@ -10,6 +10,10 @@ Two supported ways in. Pick one — **not both** (see [Don't mix the two](#dont-
 | Needs Node | yes, 18+ on `PATH` — the plugin's hooks run `node` | yes, 18+ |
 | Best for | almost everyone | you want the files in your own settings dir, or you want to edit them |
 
+This page covers Claude Code. Codex and Antigravity have their own generated plugins, each with
+its install, update and removal steps: [`codex/README.md`](../codex/README.md) and
+[`antigravity/README.md`](../antigravity/README.md).
+
 ---
 
 ## Option 1 — plugin (recommended)

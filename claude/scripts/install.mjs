@@ -18,9 +18,9 @@
  *     the kit's files and nothing else.
  *
  * Usage:
- *   node scripts/install.mjs [--dry-run] [--yes] [--target DIR] [--only a,b]
- *   node scripts/install.mjs --check
- *   node scripts/install.mjs --uninstall [--dry-run] [--yes]
+ *   node claude/scripts/install.mjs [--dry-run] [--yes] [--target DIR] [--only a,b]
+ *   node claude/scripts/install.mjs --check
+ *   node claude/scripts/install.mjs --uninstall [--dry-run] [--yes]
  *
  * Plain JavaScript on purpose — see the note at the top of lib/install-core.mjs.
  */
@@ -135,7 +135,7 @@ function resolveTarget(opts) {
 function usage() {
   console.log(`senior-dev-kit installer
 
-  node scripts/install.mjs [options]
+  node claude/scripts/install.mjs [options]
 
 Options:
   -n, --dry-run     Show exactly what would change; write nothing.
@@ -164,7 +164,7 @@ and your own entries in ~/.claude/settings.json are preserved.
 If you installed the kit as a Claude Code plugin, the agents, skills, and
 commands already come from the plugin — the installer detects that and
 defaults to the subset a plugin cannot carry:
-  node scripts/install.mjs --only rules,deny-rules,settings
+  node claude/scripts/install.mjs --only rules,deny-rules,settings
 `)
 }
 
@@ -669,7 +669,7 @@ function reportDrift(target) {
   // empty scan; a check that silently measures nothing reads as a passing one.
   if (!manifest) {
     console.log(`No senior-dev-kit copy install found at ${target} — nothing measured.`)
-    console.log('  (Expected on CI and for plugin installs. `node scripts/install.mjs` creates one.)')
+    console.log('  (Expected on CI and for plugin installs. `node claude/scripts/install.mjs` creates one.)')
     return
   }
 
@@ -717,7 +717,7 @@ function reportDrift(target) {
   if (askMissing > 0) console.error(`    missing  ${askMissing} ask rule(s) in settings.json`)
   if (askStale > 0) console.error(`    retired  ${askStale} ask rule(s) still in settings.json`)
   if (settingsDrift > 0) console.error(`    stale    ${settingsDrift} kit setting/hook entr(y/ies) in settings.json`)
-  console.error('\n  Fix: node scripts/install.mjs --yes')
+  console.error('\n  Fix: node claude/scripts/install.mjs --yes')
   process.exitCode = 1
 }
 
@@ -872,7 +872,7 @@ async function main() {
   writeManifest(target, result, installed)
   console.log(`\n${skippedSettings.length > 0 ? 'Partly installed' : 'Installed'} to ${target}`)
   if (result.backedUp > 0) console.log(`Backed up ${result.backedUp} existing file(s) to ${result.backupDir}`)
-  console.log('Undo any time with: node scripts/install.mjs --uninstall')
+  console.log('Undo any time with: node claude/scripts/install.mjs --uninstall')
   console.log('Restart Claude Code (or run /reload-plugins) to pick up the changes.')
   failSkippedSettings()
 }

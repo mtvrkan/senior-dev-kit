@@ -16,7 +16,8 @@ npm run check
 ```
 
 This runs, in order: `test` → `validate` → `link-check` → `consistency-check` → `docs-check` →
-`routing-eval` → `behavior-eval` → `check-plugin` → `check-codex` → `check-install` → `typecheck` → `lint` → `markdown-lint` →
+`routing-eval` → `behavior-eval` → `check-plugin` → `check-codex` → `check-antigravity` → `check-ports` → `check-install` →
+`typecheck` → `lint` → `markdown-lint` →
 `audit`. Every step
 runs even if an earlier one fails, so you get the full report in one pass. A pull request is not
 ready until this is green. Only the last step needs the network.
@@ -37,6 +38,9 @@ Narrower commands while iterating:
 | `npm run check-plugin` | Plugin and marketplace manifests match the components on disk |
 | `npm run gen-codex` | Regenerates the Codex plugin under `codex/` from the Claude Code sources |
 | `npm run check-codex` | Fails if `codex/` and those sources disagree |
+| `npm run gen-antigravity` | Regenerates the Antigravity plugin under `antigravity/` from the same sources |
+| `npm run check-antigravity` | Fails if `antigravity/` and those sources disagree |
+| `npm run check-ports` | Installs both generated plugins through the `codex` and `agy` CLIs into a throwaway home; a missing CLI is reported as SKIPPED |
 | `npm run deny-cost` | Replays your own Claude Code transcripts against the deny list |
 | `npm run check-release` | Network. Verifies the published install path resolves for a stranger — run before announcing a release, not in the gate |
 

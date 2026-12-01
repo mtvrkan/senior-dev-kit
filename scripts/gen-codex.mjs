@@ -15,72 +15,35 @@
  * Plain ESM JavaScript for the same reason as install.mjs: it has to run on Node 18+.
  */
 
-import { Buffer } from 'node:buffer'
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
-import { dirname, join, relative, sep } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { join, relative } from 'node:path'
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+import {
+  ROOT,
+  SRC,
+  applyProtocolOverrides,
+  createPatcher,
+  lintLeftovers,
+  list,
+  parseFrontmatter,
+  posix,
+  read,
+  sourceNames,
+  walk,
+  writeOrCheck,
+  yamlString,
+} from './lib/port.mjs'
+
+export { parseFrontmatter }
+
 const OUT = 'codex'
-const SRC = join(ROOT, 'claude')
 const OVERRIDES = join(ROOT, 'scripts', 'codex', 'overrides')
 const RUNTIME = join(ROOT, 'scripts', 'codex', 'runtime')
 // Codex saves a hook's context to disk past roughly 2,500 tokens and shows the model a preview
 // only, so everything injected at session start is cut into parts below that.
 const CONTEXT_PART_LIMIT = 8000
 
-const read = path => readFileSync(join(SRC, path), 'utf8')
-const posix = path => path.split(sep).join('/')
-
-function walk(dir, base = SRC) {
-  const found = []
-  for (const name of readdirSync(join(base, dir)).sort()) {
-    if (name === '.DS_Store') continue
-    const path = join(dir, name)
-    if (statSync(join(base, path)).isDirectory()) found.push(...walk(path, base))
-    else found.push(posix(path))
-  }
-  return found
-}
-
-export function parseFrontmatter(text) {
-  const match = /^---\n([\s\S]*?)\n---\n?/.exec(text)
-  if (!match) return { data: {}, body: text }
-  const data = {}
-  let listKey = null
-  for (const line of match[1].split('\n')) {
-    if (/^\s*#/.test(line) || line.trim() === '') continue
-    const item = /^\s+-\s+(.*)$/.exec(line)
-    if (item && listKey) {
-      data[listKey].push(unquote(item[1]))
-      continue
-    }
-    const pair = /^([A-Za-z_-]+):\s*(.*)$/.exec(line)
-    if (!pair) continue
-    if (pair[2] === '') {
-      listKey = pair[1]
-      data[listKey] = []
-    } else {
-      listKey = null
-      data[pair[1]] = unquote(pair[2])
-    }
-  }
-  return { data, body: text.slice(match[0].length) }
-}
-
-function unquote(value) {
-  const trimmed = value.trim()
-  if (trimmed.length >= 2 && trimmed.startsWith('"') && trimmed.endsWith('"')) return JSON.parse(trimmed)
-  if (trimmed.length >= 2 && trimmed.startsWith("'") && trimmed.endsWith("'")) return trimmed.slice(1, -1).replace(/''/g, "'")
-  return trimmed
-}
-
-const yamlString = value => JSON.stringify(value)
-const list = value => String(value ?? '').split(',').map(item => item.trim()).filter(Boolean)
-
-const skillNames = readdirSync(join(SRC, 'skills')).filter(name => existsSync(join(SRC, 'skills', name, 'SKILL.md'))).sort()
-const commandNames = readdirSync(join(SRC, 'commands')).filter(name => name.endsWith('.md')).map(name => name.slice(0, -3)).sort()
-const agentNames = readdirSync(join(SRC, 'agents')).filter(name => name.endsWith('.md') && name !== 'ROUTING.md').map(name => name.slice(0, -3)).sort()
+const { skills: skillNames, commands: commandNames, agents: agentNames } = sourceNames()
 const invocable = [...skillNames, ...commandNames].sort((a, b) => b.length - a.length)
 const slashRef = new RegExp(`(?<![\\w./$-])/(${invocable.join('|')})(?![\\w/-]|\\.md)`, 'g')
 
@@ -101,28 +64,8 @@ const REPLACEMENTS = [
   [/(?<![\w./-])\/clear\b/g, '/new'],
 ]
 
-// Wording with no mechanical translation. Each entry must still match its source: a miss means
-// the Claude file changed underneath it, and the build fails instead of shipping stale text.
-const PATCHES = JSON.parse(readFileSync(join(OVERRIDES, 'patches.json'), 'utf8'))
-const usedPatches = new Set()
-
-function translate(text, key) {
-  let out = text
-  for (const [pattern, replacement] of REPLACEMENTS) out = out.replace(pattern, replacement)
-  for (const [index, patch] of (PATCHES[key] ?? []).entries()) {
-    if (patch.from !== undefined) {
-      const start = out.indexOf(patch.from)
-      const end = start === -1 ? -1 : out.indexOf(patch.to, start + patch.from.length)
-      if (end === -1) throw new Error(`patches.json: "${key}" entry ${index} no longer matches its source:\n  ${patch.from} … ${patch.to}`)
-      out = out.slice(0, start) + patch.replace + out.slice(end + patch.to.length)
-    } else {
-      if (!out.includes(patch.find)) throw new Error(`patches.json: "${key}" entry ${index} no longer matches its source:\n  ${patch.find}`)
-      out = out.split(patch.find).join(patch.replace)
-    }
-    usedPatches.add(`${key}#${index}`)
-  }
-  return out
-}
+// Wording with no mechanical translation lives in overrides/patches.json.
+const { translate, assertAllUsed } = createPatcher(join(OVERRIDES, 'patches.json'), REPLACEMENTS)
 
 const files = new Map()
 const put = (path, content) => files.set(posix(join(OUT, path)), content)
@@ -217,22 +160,7 @@ for (const path of walk('rules')) {
   }
 }
 
-function replaceSection(text, heading, replacement) {
-  const start = text.indexOf(`## ${heading}`)
-  if (start === -1) throw new Error(`protocol: section "${heading}" not found`)
-  const next = text.indexOf('\n## ', start + 1)
-  const divider = text.lastIndexOf('\n---\n', next === -1 ? text.length : next)
-  const end = next === -1 ? text.length : divider > start ? divider : next
-  return `${text.slice(0, start)}${replacement.trim()}\n${text.slice(end)}`
-}
-
-let protocol = translate(read('global-CLAUDE.md'), 'global-CLAUDE.md')
-for (const name of readdirSync(join(OVERRIDES, 'protocol')).sort()) {
-  const section = readFileSync(join(OVERRIDES, 'protocol', name), 'utf8')
-  const heading = /^## (.*)$/m.exec(section)
-  if (!heading) throw new Error(`overrides/protocol/${name}: no "## " heading`)
-  protocol = replaceSection(protocol, heading[1].split(' — ')[0], section)
-}
+const protocol = applyProtocolOverrides(translate(read('global-CLAUDE.md'), 'global-CLAUDE.md'), join(OVERRIDES, 'protocol'))
 put('protocol.md', protocol)
 
 function splitParts(text, limit) {
@@ -382,59 +310,22 @@ files.set(
   )}\n`
 )
 
-for (const [key, patches] of Object.entries(PATCHES)) {
-  patches.forEach((_, index) => {
-    if (!usedPatches.has(`${key}#${index}`)) throw new Error(`patches.json: "${key}" entry ${index} was never applied — is the path right?`)
-  })
-}
+assertAllUsed()
 
 const LEFTOVER = /claude|haiku|sonnet|opus\b|Agent\(|subagent_type|AskUserQuestion|NotebookEdit|Skill tool|settings\.json|allowed-tools|disallowed-tools|when_to_use|\$ARGUMENTS|reload-plugins/i
 const ACCEPTED = /\.claude\/(TECH-DEBT|PROJECT-MEMORY|HANDOFF|codebase-overview)\.md|\.claude-plugin|CLAUDE_PLUGIN_ROOT/
 
-function lint() {
-  let count = 0
-  for (const [path, content] of files) {
-    if (typeof content !== 'string' || !/\.(md|toml|rules)$/.test(path)) continue
-    content.split('\n').forEach((line, index) => {
-      if (LEFTOVER.test(line.replace(new RegExp(ACCEPTED.source, 'g'), ''))) {
-        count += 1
-        console.log(`${path}:${index + 1}: ${line.trim().slice(0, 200)}`)
-      }
-    })
-  }
-  console.log(`\n${count} line(s) still carry Claude-specific wording.`)
-}
-
-function existing() {
-  const found = []
-  if (existsSync(join(ROOT, OUT))) found.push(...walk(OUT, ROOT))
-  return found
-}
-
 const mode = process.argv[2]
 if (mode === '--lint') {
-  lint()
-} else if (mode === '--check') {
-  const drift = []
-  for (const [path, content] of files) {
-    const full = join(ROOT, path)
-    if (!existsSync(full)) drift.push(`missing  ${path}`)
-    else if (!readFileSync(full).equals(Buffer.from(content))) drift.push(`stale    ${path}`)
-  }
-  for (const path of existing()) if (!files.has(path)) drift.push(`extra    ${path}`)
-  if (drift.length > 0) {
-    console.log(`✗ codex/ is out of date with the Claude sources:\n  ${drift.join('\n  ')}\n\n  Fix: node scripts/gen-codex.mjs`)
-    process.exitCode = 1
-  } else {
-    console.log(`✓ codex/ matches the Claude sources (${files.size} files).`)
-  }
+  lintLeftovers(files, LEFTOVER, ACCEPTED)
 } else {
-  for (const path of existing()) if (!files.has(path)) rmSync(join(ROOT, path))
-  for (const [path, content] of files) {
-    mkdirSync(dirname(join(ROOT, path)), { recursive: true })
-    writeFileSync(join(ROOT, path), content)
-  }
-  console.log(`Wrote ${files.size} files: ${skillNames.length + commandNames.length} skills, ${agentNames.length} agents, ${rules.length + alwaysLoaded.length} rules, ${context.length + 1} session-context parts.`)
-  console.log(`Prefix rules: ${promptRules.length} prompt, ${forbiddenRules.length} forbidden. Hook deny patterns: ${commandDeny.length} command, ${byTool(deny, 'Read').length} read, ${byTool(deny, 'Edit').length} edit.`)
-  console.log(`Output: ${relative(process.cwd(), join(ROOT, OUT)) || '.'}`)
+  writeOrCheck(files, OUT, mode, {
+    label: 'codex/',
+    fix: 'node scripts/gen-codex.mjs',
+    summary() {
+      console.log(`Wrote ${files.size} files: ${skillNames.length + commandNames.length} skills, ${agentNames.length} agents, ${rules.length + alwaysLoaded.length} rules, ${context.length + 1} session-context parts.`)
+      console.log(`Prefix rules: ${promptRules.length} prompt, ${forbiddenRules.length} forbidden. Hook deny patterns: ${commandDeny.length} command, ${byTool(deny, 'Read').length} read, ${byTool(deny, 'Edit').length} edit.`)
+      console.log(`Output: ${relative(process.cwd(), join(ROOT, OUT)) || '.'}`)
+    },
+  })
 }

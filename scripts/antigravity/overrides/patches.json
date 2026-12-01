@@ -1,0 +1,145 @@
+{
+  "global-CLAUDE.md": [
+    {
+      "find": "# Global Claude Senior Protocol",
+      "replace": "# Global Senior Protocol for Antigravity"
+    },
+    {
+      "find": "each agent's frontmatter states its scope and\nmodel tier.",
+      "replace": "each agent's description states its scope."
+    },
+    {
+      "find": "Agent() calls, say:",
+      "replace": "subagent calls, say:"
+    },
+    {
+      "find": "durable facts → memory/*.md + MEMORY.md,\n  project facts",
+      "replace": "durable and\n  project facts"
+    },
+    {
+      "from": "NO AI ATTRIBUTION",
+      "to": "`attribution` in settings.json.",
+      "replace": "NO AI ATTRIBUTION — never add a `Co-Authored-By:` trailer naming an AI (Antigravity, Gemini, Claude, …)\nto a commit, nor a \"Generated with …\" line to a PR body, unless the user asks for it in that session."
+    }
+  ],
+  "agents/senior-engineer.md": [
+    {
+      "find": "through the Skill tool only",
+      "replace": "as skills only"
+    },
+    {
+      "find": "When spawning an Agent/Explore call",
+      "replace": "When spawning a subagent"
+    },
+    {
+      "find": "and name `model` on every call (haiku for lookup, sonnet for mechanical work against a written contract, opus for judgement)",
+      "replace": "and state the tier on every call (lookup, mechanical work against a written contract, or judgement)"
+    }
+  ],
+  "agents/design-lead.md": [
+    {
+      "find": "three opus-tier agents",
+      "replace": "three top-tier agents"
+    },
+    {
+      "find": "this agent costs opus",
+      "replace": "this agent costs the top tier"
+    }
+  ],
+  "agents/ROUTING.md": [
+    {
+      "find": "Agent(subagent_type: \"Explore\", model: \"haiku\") — read-only, skips the AGENTS.md hierarchy,",
+      "replace": "a read-only research subagent, lookup tier —"
+    },
+    {
+      "find": "(sonnet, ",
+      "replace": "("
+    },
+    {
+      "find": "(opus, ",
+      "replace": "("
+    },
+    {
+      "find": "(`agents/<name>.md`) is a persona: it owns a tool grant, a model tier, a turn\nbudget,",
+      "replace": "(`KIT_ROOT/agents/<name>.md`) is a persona: it owns a scope, a read-only or editing stance,"
+    },
+    {
+      "from": "`allowed-tools:` only pre-approves tools;",
+      "to": "in its body instead.",
+      "replace": "A skill that must never edit says so in its body\n(\"Read-only\" or \"no code edits\")."
+    },
+    {
+      "find": " (`background: false`)",
+      "replace": ""
+    },
+    {
+      "find": "calls them through its Skill tool",
+      "replace": "invokes them as skills"
+    },
+    {
+      "find": "That flag tells Claude\nCode never to auto-trigger them",
+      "replace": "That flag tells\nAntigravity never to auto-trigger them"
+    }
+  ],
+  "agent_docs/delegation-policy.md": [
+    {
+      "find": "`Agent(subagent_type: \"Explore\", model: \"haiku\")`",
+      "replace": "a read-only research subagent, lookup tier"
+    },
+    {
+      "find": "`Agent(subagent_type: \"<kit agent>\")`, kit-defined model",
+      "replace": "a kit custom agent (`KIT_ROOT/agents/<name>.md`)"
+    },
+    {
+      "from": "`Explore` is the scout vehicle",
+      "to": "Pure lookup does not.",
+      "replace": "A read-only research subagent is the scout vehicle because it returns only its final report. A\ncustom agent's `description` sits in every session's index whether used or not, and its\ninstructions load on every spawn. Pay that only for agents that genuinely need the kit's rules\n(the guards). Pure lookup does not."
+    },
+    {
+      "from": "- Model resolution order:",
+      "to": "Pass `model` per call instead.",
+      "replace": "- Model resolution: kit agents and built-in subagents inherit the session's model; the tier a\n  spawn names is what keeps the main loop's judgement work separate from cheap lookup."
+    },
+    {
+      "find": "Use Grep/Glob first; Read only the ranges you need.",
+      "replace": "Use grep/find first; read only the ranges you need."
+    },
+    {
+      "find": "`/context` shows what fills the window; `/usage` shows cache hit ratio.",
+      "replace": "`/usage` shows what the session has spent."
+    }
+  ],
+  "agent_docs/design-system.md": [
+    {
+      "find": "→ Claude can read",
+      "replace": "→ Antigravity can read"
+    }
+  ],
+  "presets/README.md": [
+    {
+      "find": "hands\nClaude confidently",
+      "replace": "hands\nAntigravity confidently"
+    }
+  ],
+  "rules/000-security.md": [
+    {
+      "find": "`AGENTS.md`, `CLAUDE.local.md`, `.claude/` (TECH-DEBT, PROJECT-MEMORY, settings), `AGENTS.md`,",
+      "replace": "`CLAUDE.md`, `CLAUDE.local.md`, `.claude/` (TECH-DEBT, PROJECT-MEMORY, settings), `AGENTS.md`,"
+    },
+    {
+      "find": "so both halves are enforced (`Read(...)` + `Edit(...)` deny rules):",
+      "replace": "so both halves are enforced (the read and edit deny lists in the kit's PreToolUse hook):"
+    },
+    {
+      "find": "(not installed to ~/.gemini/config)",
+      "replace": "(not part of the plugin)"
+    }
+  ],
+  "commands/context-audit.md": [
+    {
+      "from": "Always loaded in full at session start:",
+      "to": "Report the total, and the three largest sections inside the largest file.",
+      "replace": "Always loaded in full at session start: the plugin's `always_on` rules — `KIT_ROOT/rules/protocol.md`,\n`000-security.md` and `001-conventions.md` — plus `~/.gemini/GEMINI.md`, `~/.gemini/config/AGENTS.md`\nand every `AGENTS.md` / `GEMINI.md` from the project root down to the working directory. The\n`trigger: model_decision` rules cost their one-line description every session (count those lines\ntoo); their bodies, everything under `agent_docs/` and skill bodies load on demand.\n\n```bash\nKIT_ROOT=\"$(agy plugin list --json | node -e \"let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).find(p=>p.name==='senior-dev-kit')?.path??''))\")\"\nfor f in \"$KIT_ROOT/rules/protocol.md\" \"$KIT_ROOT/rules/000-security.md\" \"$KIT_ROOT/rules/001-conventions.md\" ~/.gemini/GEMINI.md ~/.gemini/config/AGENTS.md ./AGENTS.md ./GEMINI.md; do\n  [ -f \"$f\" ] || continue\n  printf \"%-40s lines=%-5s ~tokens=%s\\n\" \"$f\" \"$(grep -c '' \"$f\")\" \"$(( $(wc -c < \"$f\") / 4 ))\"\ndone\n```\n\nAntigravity gives always-on rules a shared 20,000-token budget and demotes rules past it to a\npath pointer. Report the total against that budget, and the three largest sections inside the\nlargest file."
+    }
+  ]
+}

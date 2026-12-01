@@ -17,6 +17,17 @@ Then, in a new Codex session:
    command rules (`~/.codex/rules/senior-dev-kit.rules`) and the protocol block in
    `~/.codex/AGENTS.md`. Or run it yourself: `node scripts/install.mjs` from this directory.
 
+Update — Codex caches each installed version, so fetch the catalog and install again, then rerun
+`$kit-setup` (what it copied does not update with the plugin):
+
+```bash
+codex plugin marketplace upgrade senior-dev-kit
+codex plugin add senior-dev-kit@senior-dev-kit
+```
+
+Remove — first undo what `$kit-setup` wrote by running `node scripts/install.mjs --uninstall` from
+the plugin directory `codex plugin list` prints, then `codex plugin remove senior-dev-kit@senior-dev-kit`.
+
 ## What maps to what
 
 | Claude Code | Codex |

@@ -35,6 +35,9 @@ kubeconfig
 # checked out into, by CI and by `git worktree add site site-src` locally.
 site/
 
+!codex/presets/**/AGENTS.md
+!antigravity/presets/**/AGENTS.md
+
 # OS
 .DS_Store
 .DS_Store?

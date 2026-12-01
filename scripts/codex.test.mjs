@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path'
 import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-import { checkCommand, checkPatch, matchingRules } from './codex/runtime/guard.mjs'
+import { checkCommand, checkPatch, decide, matchingRules } from './codex/runtime/guard.mjs'
 import { removeBlock, spliceBlock } from './codex/runtime/install.mjs'
 import { commandPatternToRegExp, globToRegExp, patchPaths } from './codex/runtime/lib.mjs'
 
@@ -15,6 +15,16 @@ const HOME = '/home/dev'
 const CWD = '/work/app'
 
 describe('codex guard', () => {
+  it('refuses writes into its own plugin directory', () => {
+    const kitRoot = `${HOME}/.codex/plugins/cache/senior-dev-kit/senior-dev-kit/2.0.0`
+    const shell = command => decide({ tool_name: 'shell', tool_input: { command }, cwd: CWD }, data, kitRoot, HOME)
+    const patch = `*** Begin Patch\n*** Update File: ${kitRoot}/hooks/guard-data.json\n@@\n-x\n+y\n*** End Patch`
+
+    assert.match(shell(`echo {} > ${kitRoot}/hooks/guard-data.json`).hookSpecificOutput.permissionDecisionReason, /deny rule/)
+    assert.match(decide({ tool_name: 'apply_patch', tool_input: { command: patch }, cwd: CWD }, data, kitRoot, HOME).hookSpecificOutput.permissionDecisionReason, /deny rule/)
+    assert.equal(shell(`cat ${kitRoot}/README.md`), null)
+  })
+
   it('compiles the glob shapes the kit uses', () => {
     assert.ok(globToRegExp('**/.env').test('.env'))
     assert.ok(globToRegExp('**/.env').test('apps/web/.env'))

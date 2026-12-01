@@ -1,7 +1,7 @@
 {
   "name": "senior-dev-kit",
-  "version": "1.3.0",
-  "description": "Agents, skills, rules and guardrails that make Claude Code behave like a senior engineering team. Installed as a Claude Code plugin or into ~/.claude.",
+  "version": "2.0.0",
+  "description": "Agents, skills, rules and guardrails that make Claude Code, Codex and Antigravity behave like a senior engineering team. Installed as a plugin in each, or copied into ~/.claude.",
   "type": "module",
   "private": true,
   "license": "MIT",
@@ -20,6 +20,10 @@
   "keywords": [
     "claude-code",
     "claude-code-plugin",
+    "codex",
+    "codex-plugin",
+    "antigravity",
+    "antigravity-plugin",
     "ai-agents",
     "agent-skills",
     "developer-tools"
@@ -34,7 +38,7 @@
     "siteOrigin": "https://senior.mtvrkan.com"
   },
   "scripts": {
-    "test": "node --experimental-strip-types --test scripts/validate-skills.test.ts scripts/deny-cost.test.ts scripts/run-checks.test.ts scripts/behavior-eval.test.ts scripts/rule-globs.test.ts scripts/templates.test.ts scripts/example-comments.test.ts scripts/markdown-lint.test.ts scripts/install.test.mjs scripts/session-context.test.mjs scripts/codex.test.mjs",
+    "test": "node --experimental-strip-types --test scripts/validate-skills.test.ts scripts/deny-cost.test.ts scripts/run-checks.test.ts scripts/behavior-eval.test.ts scripts/rule-globs.test.ts scripts/templates.test.ts scripts/example-comments.test.ts scripts/markdown-lint.test.ts scripts/install.test.mjs scripts/session-context.test.mjs scripts/codex.test.mjs scripts/antigravity.test.mjs",
     "setup": "node claude/scripts/install.mjs",
     "validate": "node --experimental-strip-types scripts/validate-skills.ts",
     "link-check": "node --experimental-strip-types scripts/check-links.ts",
@@ -48,6 +52,9 @@
     "check-plugin": "node --experimental-strip-types scripts/check-plugin.ts",
     "gen-codex": "node scripts/gen-codex.mjs",
     "check-codex": "node scripts/gen-codex.mjs --check",
+    "gen-antigravity": "node scripts/gen-antigravity.mjs",
+    "check-antigravity": "node scripts/gen-antigravity.mjs --check",
+    "check-ports": "node scripts/check-ports.mjs",
     "check-install": "node claude/scripts/install.mjs --check",
     "deny-cost": "node --experimental-strip-types scripts/deny-cost.ts",
     "typecheck": "tsc --noEmit",
@@ -61,12 +68,16 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^24.13.3",
-    "eslint": "^10.6.0",
+    "eslint": "^10.15.0",
     "markdownlint": "^0.41.1",
     "typescript": "^5.8.0",
-    "typescript-eslint": "^8.62.1"
+    "typescript-eslint": "^8.74.0"
   },
   "overrides": {
+    "minimatch": "11.0.9",
+    "brace-expansion": "5.0.13",
+    "flatted": "3.4.4",
+    "@eslint/config-array": "0.23.6",
     "katex": "0.18.11"
   }
 }
