@@ -41,6 +41,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this p
 - The landing page is simpler: one install tab per tool, the manual install folded away, the
   route examples and two repeated bullet lists removed, and the compare switch no longer wraps
   its label onto two lines. [2026-12-01]
+- The Turkish landing page reads as Turkish rather than a translation: the context-cost lede,
+  hero, guard notes, install steps, tiles and verification section were rewritten in natural
+  phrasing, and the English context-cost lede now says most of the kit never loads. [2026-12-01]
 - Both READMEs open with the install: a jump-to line under the intro, then one subsection per
   tool (Claude Code, Codex, Antigravity) that starts with the copy-paste commands and says what to
   do next. Codex's two one-time steps are listed in the README instead of only in
