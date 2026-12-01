@@ -11,6 +11,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this p
 - The landing page covers Codex and Antigravity: install steps for both, the corrected manual
   install path, and an agent description that no longer miscounts the implementers; both
   READMEs open the install section with a one-table summary per tool. [2026-12-01]
+- The landing page is simpler: one install tab per tool, the manual install folded away, the
+  route examples and two repeated bullet lists removed, and the compare switch no longer wraps
+  its label onto two lines. [2026-12-01]
 
 ## [2.0.1] — 2026-12-01
 
