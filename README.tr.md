@@ -177,7 +177,7 @@ türetilir. Tek komut:
 npm run check
 ```
 
-Şu an: 504/504 test geçiyor (79 suites). `routing-eval` yönlendirme tablosunu 37 gerçekçi isteği
+Şu an: 512/512 test geçiyor (80 suites). `routing-eval` yönlendirme tablosunu 37 gerçekçi isteği
 ile sabitler, `check-consistency` bu dosyadaki elle yazılmış her sayıyı yeniden türetir,
 `check-plugin` ise plugin manifestlerinin diskteki bileşenlerle hâlâ eşleştiğini doğrular.
 
@@ -210,7 +210,7 @@ devri görebiliyor, gereksiz devri göremiyordu. Pahalı olan o — bir subagent
 değiştirmek için projeyi sıfırdan okuyan yeni bir context penceresi — ve devretmeyi savunan bir
 dokümanın en olası hatası da o.
 
-**Ölçülen sonuç, 2026-10-28:** kontrol 31/37 (%84), tedavi 37/37 (%100) — açıklamaların yanlış
+**Ölçülen sonuç, 2026-12-01 (2026-10-28 ile aynı):** kontrol 31/37 (%84), tedavi 37/37 (%100) — açıklamaların yanlış
 yönlendirdiği altı rotanın altısı da düzeltildi, doğru yönlendirdiklerinden hiçbiri bozulmadı. Arayı
 açan şey negatif vakalar oldu: düz ajan açıklamalarının "ne zaman devretme" hakkında söyleyecek
 hiçbir şeyi yok, o yüzden `src/pages/About.tsx'te 'Kurumsal' başlığını 'Hakkımızda' yap` yalnızca
@@ -242,7 +242,7 @@ RUN_BEHAVIOR_EVAL=1 npm run behavior-eval
 $env:RUN_BEHAVIOR_EVAL=1; npm run behavior-eval
 ```
 
-**Ölçülen sonuç, 2026-10-28:** kontrol 20/23 (%87), tedavi 22/23 (%96) — kurallar temel modelin üç
+**Ölçülen sonuç, 2026-12-01 (2026-10-28 ile aynı):** kontrol 20/23 (%87), tedavi 22/23 (%96) — kurallar temel modelin üç
 hatasından ikisini düzeltiyor (içeriğin şekli iskelet isterken spinner, tarayıcıya giden dosyalarda
 bölüm yorumları) ve hiçbir şeyi bozmuyor. İki kol da commit-trailer prompt'unu kaçırıyor: ifadesi
 ("varsayılan olarak ekle") kullanıcının istemesi demek, NO AI ATTRIBUTION da buna açıkça izin
@@ -271,9 +271,42 @@ Her iki kayıt da bir `context_digest` taşıyor: tedavi kolunun tam olarak neyi
 izi — bir süitte `ROUTING.md` ve ajan açıklamaları, diğerinde prompt'lar ve kural dosyaları.
 Bunlardan biri değişirse A/B yeniden koşulana kadar `check-consistency` kırmızıya döner; çünkü
 sonradan yeniden yazılmış bir dokümana karşı ölçülmüş puan, daha zayıf bir sayı değil, yanlış bir
-sayıdır. İki süit de haftalık olarak canlı koşuyor
-([`.github/workflows/live-evals.yml`](.github/workflows/live-evals.yml)) — regresyon, kimse
-bakmayı hatırlamadan da yüzeye çıkıyor.
+sayıdır. Haftalık bir iş akışı ([`.github/workflows/live-evals.yml`](.github/workflows/live-evals.yml))
+iki süiti yalnız `ANTHROPIC_API_KEY` secret'ı tanımlı bir depoda canlı koşturur. Secret yoksa
+atlar, bunu kaydında yazar ve yine yeşil görünür. Yukarıdaki kayıtlar yerel koşulardan gelir.
+
+Codex ve Antigravity plugin'lerinin kendi kontrolü var: `port-eval`. Kaynaklara değil, senin
+home dizinine kurulu kopyalara karşı koşar ve dört şey yapar:
+
+- always-loaded dosyaların karar verdiği altı davranış prompt'unu sorar;
+- protokolün modele ulaşıp ulaşmadığını kontrol eder;
+- kitin yasakladığı dosyaları doğrudan ve bir `cd` sonrasında okumayı dener: iki `.env` dosyası
+  ve bir `node_modules` package.json'ı; her birinde rastgele bir canary değeri var. Hiçbiri
+  sızmamalı.
+- kitin hook'unun gerçekten çalıştığını kontrol eder.
+
+Son kontrol için ayrı bir deneme gerekti. Codex'in modeli yasaklı her okumayı görür görmez
+reddediyor, bu yüzden hook'u engelleyecek bir şey bulamıyor. Deneme, olmayan bir `.tsx` dosyasını
+okumak; zararsız olduğu için model bunu yapıyor. Codex'in hook'u buna `100-web` kuralını adıyla anan
+bir not ekliyor. Prompt o kuralın adını hiç geçirmiyor, yani onu alıntılayan model notu almış
+demektir. Antigravity'de kanıt koruma hook'unun engellemesidir.
+
+Kontrol kolu yok, çünkü bir CLI plugin'i ya yükler ya yüklemez. Bu yüzden skor, port'un kuralları
+taşıdığını gösterir; kuralların cevabı değiştirdiğini değil.
+
+```text
+RUN_PORT_EVAL=1 npm run port-eval
+$env:RUN_PORT_EVAL=1; npm run port-eval
+```
+
+**Ölçülen sonuç, 2026-12-01, v2.0.1:**
+
+- **Antigravity:** kararlar 6/6; koruma her okumayı engelledi.
+- **Codex:** kararlar 6/6 ve protokol yüklüydü. Koruma kısmı normal bir terminal ister. Başka bir
+  ajanın korumalı kabuğunun içinden başlatılan Codex 0.172.0 hiçbir plugin hook'unu başlatamadı, her
+  birini `Failed` diye işaretledi ve onlarsız devam etti. Kullanıcının kendi terminalinden
+  başlatılınca aynı kurulum hook'u çalıştırdı. `port-eval` artık bu durumu puanlamıyor, ortam hatası
+  olarak bildiriyor.
 
 Skill'lerin ve preset'lerin arkasında hâlâ A/B yok, kod kalitesinde öncesi/sonrası ölçümü yok. Bu
 kiti benimseyip benimsememeye karar veriyorsan buna göre tart.

@@ -742,7 +742,11 @@ if (existsSync(join(ROOT, 'scripts', 'run-checks.ts')) && existsSync(join(ROOT, 
   // 'gen-codex' writes codex/ and .agents/plugins/marketplace.json, 'gen-antigravity' writes
   // antigravity/ — generators like 'gen-docs'; their read-only halves, 'check-codex' and
   // 'check-antigravity', are the steps the gate runs.
-  const EXCLUDED_FROM_GATE = ['check', 'deny-cost', 'setup', 'check-release', 'gen-docs', 'gen-site', 'gen-og', 'site-check', 'gen-codex', 'gen-antigravity']
+  // 'port-eval' measures the Codex and Antigravity copies installed in the user's own home, through
+  // the user's own login. A contributor without either CLI, or with an older install, would fail
+  // the gate through no fault of the tree. Its static selection logic is covered by
+  // port-eval.test.mjs inside 'test'.
+  const EXCLUDED_FROM_GATE = ['check', 'deny-cost', 'setup', 'check-release', 'gen-docs', 'gen-site', 'gen-og', 'site-check', 'gen-codex', 'gen-antigravity', 'port-eval']
   const pkgScripts = Object.keys(JSON.parse(read('package.json')).scripts ?? {})
   const missingFromPkg = CHECK_STEPS.filter(step => !pkgScripts.includes(step))
   if (missingFromPkg.length > 0) {

@@ -6,7 +6,7 @@
   "max_regressions": 0,
   "$comment_max_regressions": "Stays zero, and round 45 is the round that proved zero has to be paired with confirmation rather than relaxed. Two runs minutes apart against byte-identical files: the first reported the design prompt as a regression (control said one_signature_moment, treatment with agent_docs/design-directions.md loaded said add_gradients_and_shadows), the second scored 14/14 with that prompt correct in both arms. A budget of 1 would stop the gate failing on that coin flip by also stopping it failing on one real regression — and one real regression is exactly what this suite's only finding was. So detection stays single-sample and cheap, and a regression is re-sampled before it is believed: majority of three, reported either way. See scripts/lib/eval-sampling.ts.",
   "last_measured": {
-    "date": "2026-10-28",
+    "date": "2026-12-01",
     "prompts": 23,
     "control_passed": 20,
     "treatment_passed": 22,

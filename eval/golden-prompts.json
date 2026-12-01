@@ -4,7 +4,7 @@
   "min_error_reduction": 0.5,
   "$comment_min_error_reduction": "Share of the routes the control arm gets WRONG that ROUTING.md must fix. This replaced `min_lift` (absolute percentage points, 0.077) on 2026-08-14, and the replacement is a change of metric rather than a lowered bar — the distinction matters, because the file it replaced said in as many words: never lower it to make a red run green. What went wrong with absolute lift: the treatment arm has scored 100% in all three recorded runs, so lift measures only how well the CONTROL arm happened to do that day. One control-arm flip is 3.7 pts on a 27-prompt suite, which is half the bar it had to clear. The 2026-08-14 re-run scored 25/27 → 27/27: two wrong routes, both fixed, zero regressions, a perfect treatment arm — and +7.4 pts, which the 7.7 bar called a failure of ROUTING.md. Worse, the failure mode is structural rather than unlucky: as base models improve the control arm rises toward the treatment arm, so the largest lift the suite can physically show shrinks toward zero and an absolute bar becomes unsatisfiable exactly while the routing doc is still doing its job. Error reduction has neither property: it asks what share of the mistakes the kit is there to prevent it actually prevents, and it is undefined (skipped, not failed) when the base model makes none. Every recorded run to date fixed 100% of control's errors; the bar sits at half of that. Raise it when a run justifies raising it. The barriers that catch a genuinely worse ROUTING.md are still `max_regressions: 0` and the absolute `pass_threshold`.",
   "last_measured": {
-    "date": "2026-10-28",
+    "date": "2026-12-01",
     "prompts": 37,
     "control_passed": 31,
     "treatment_passed": 37,

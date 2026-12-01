@@ -38,7 +38,7 @@
     "siteOrigin": "https://senior.mtvrkan.com"
   },
   "scripts": {
-    "test": "node --experimental-strip-types --test scripts/validate-skills.test.ts scripts/deny-cost.test.ts scripts/run-checks.test.ts scripts/behavior-eval.test.ts scripts/rule-globs.test.ts scripts/templates.test.ts scripts/example-comments.test.ts scripts/markdown-lint.test.ts scripts/install.test.mjs scripts/session-context.test.mjs scripts/codex.test.mjs scripts/antigravity.test.mjs",
+    "test": "node --experimental-strip-types --test scripts/validate-skills.test.ts scripts/deny-cost.test.ts scripts/run-checks.test.ts scripts/behavior-eval.test.ts scripts/rule-globs.test.ts scripts/templates.test.ts scripts/example-comments.test.ts scripts/markdown-lint.test.ts scripts/install.test.mjs scripts/session-context.test.mjs scripts/codex.test.mjs scripts/antigravity.test.mjs scripts/port-eval.test.mjs",
     "setup": "node claude/scripts/install.mjs",
     "validate": "node --experimental-strip-types scripts/validate-skills.ts",
     "link-check": "node --experimental-strip-types scripts/check-links.ts",
@@ -55,6 +55,7 @@
     "gen-antigravity": "node scripts/gen-antigravity.mjs",
     "check-antigravity": "node scripts/gen-antigravity.mjs --check",
     "check-ports": "node scripts/check-ports.mjs",
+    "port-eval": "node scripts/port-eval.mjs",
     "check-install": "node claude/scripts/install.mjs --check",
     "deny-cost": "node --experimental-strip-types scripts/deny-cost.ts",
     "typecheck": "tsc --noEmit",

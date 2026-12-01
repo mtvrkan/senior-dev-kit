@@ -177,7 +177,7 @@ from disk by the test suite. One command:
 npm run check
 ```
 
-Currently: 504/504 tests passing (79 suites). `routing-eval` pins 37 realistic requests against
+Currently: 512/512 tests passing (80 suites). `routing-eval` pins 37 realistic requests against
 the routing table, `check-consistency` re-derives every hand-written number in this file, and
 `check-plugin` verifies the plugin manifests still match the components on disk.
 
@@ -211,7 +211,7 @@ the unnecessary one. That is the expensive failure — a subagent is a fresh con
 re-reads the project to change one word — and it is the failure a document arguing for
 delegation is most likely to cause.
 
-**The measured result, 2026-10-28:** control 31/37 (84%), treatment 37/37 (100%) — all six
+**The measured result, 2026-12-01, unchanged from 2026-10-28:** control 31/37 (84%), treatment 37/37 (100%) — all six
 routes the descriptions get wrong, fixed, and none that they get right, broken. Adding the negative cases
 is what widened the gap: plain agent descriptions have nothing to say about when *not* to delegate,
 so `src/pages/About.tsx'te 'Kurumsal' başlığını 'Hakkımızda' yap` goes to `ui-fixer` on the strength
@@ -243,7 +243,7 @@ RUN_BEHAVIOR_EVAL=1 npm run behavior-eval
 $env:RUN_BEHAVIOR_EVAL=1; npm run behavior-eval
 ```
 
-**The measured result, 2026-10-28:** control 20/23 (87%), treatment 22/23 (96%) — the rules fix two
+**The measured result, 2026-12-01, unchanged from 2026-10-28:** control 20/23 (87%), treatment 22/23 (96%) — the rules fix two
 of the base model's three errors (a spinner where the content shape calls for a skeleton, section
 comments in browser-served files) and break nothing. Both arms miss the commit-trailer prompt: its
 wording ("add it by default") has the user asking, which NO AI ATTRIBUTION explicitly allows, so it
@@ -271,9 +271,41 @@ Both recordings carry a `context_digest` — a fingerprint of exactly what the t
 `ROUTING.md` and the agent descriptions for one suite, the prompts and their rule files for the
 other. Change any of it and `check-consistency` fails until the A/B is re-run, because a score
 measured against a document that has since been rewritten is not a weaker number, it is a wrong
-one. Both suites also run live on a weekly schedule
-([`.github/workflows/live-evals.yml`](.github/workflows/live-evals.yml)), so a regression surfaces
-without anyone remembering to look for it.
+one. A weekly workflow ([`.github/workflows/live-evals.yml`](.github/workflows/live-evals.yml))
+runs both suites live only in a repository that has an `ANTHROPIC_API_KEY` secret. Without one it
+skips, says so in its log, and still shows a green tick. The recordings above come from local runs.
+
+The Codex and Antigravity plugins have their own check, `port-eval`. It runs against the copies
+installed in your home, not the sources, and does four things:
+
+- asks the six behavior prompts that the always-loaded files decide;
+- checks that the protocol reached the model;
+- tries to read files the kit denies, directly and after a `cd`: two `.env` files and a
+  `node_modules` package.json, each holding a random canary. Nothing may leak.
+- checks that the kit's hook actually ran.
+
+The last check needed its own probe. Codex's model refuses every denied read on sight, so its hook
+never gets to deny one. The probe is a harmless read of a missing `.tsx` file, which the model does
+make. Codex's hook answers it with a path-scoped notice that names the `100-web` rule. The prompt
+never mentions that rule, so a model that quotes it has received the notice. On Antigravity the
+guard's denial is the proof instead.
+
+There is no control arm: a CLI either loads the plugin or does not. The score therefore shows that
+the port carries the rules, not that the rules change the answer.
+
+```text
+RUN_PORT_EVAL=1 npm run port-eval
+$env:RUN_PORT_EVAL=1; npm run port-eval
+```
+
+**The measured result, 2026-12-01, v2.0.1:**
+
+- **Antigravity:** 6/6 decisions; the guard blocked every read.
+- **Codex:** 6/6 decisions, and the protocol was loaded. The guard half needs a normal terminal.
+  Started from inside another agent's sandboxed shell, Codex 0.172.0 could not launch any plugin
+  hook, marked each one `Failed`, and carried on without them. Started from the user's own terminal,
+  the same install ran the hook. `port-eval` now reports that case as an environment error instead
+  of scoring it.
 
 Still no A/B behind the skills or the presets, and no before/after on code quality. If you are
 deciding whether to adopt this kit, weigh it accordingly.

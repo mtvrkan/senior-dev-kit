@@ -6,8 +6,24 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this p
 
 ## [Unreleased]
 
+### Added
+
+- `npm run port-eval`: measures the installed Codex and Antigravity plugins the way the
+  behavior suite measures the Claude sources. It checks that the protocol reaches the model,
+  scores the behavior prompts a port can answer, tries to read canary `.env` and `node_modules`
+  files directly and after a `cd`, and requires proof that the kit's hook ran (a guard deny, or the
+  path-scoped notice the model could only quote by receiving it). Live runs need `RUN_PORT_EVAL=1` and a logged-in `codex` or `agy`. [2026-12-01]
+
+### Fixed
+
+- Both READMEs no longer say the weekly live-eval workflow catches regressions on its own: it
+  scores only where an `ANTHROPIC_API_KEY` secret exists, and otherwise skips with a green tick.
+  [2026-12-01]
+
 ### Changed
 
+- Routing and behavior suites re-measured live for 2.0.1: routing 31/37 → 37/37 and behavior
+  20/23 → 22/23, the same as 2026-10-28, with no regressions. [2026-12-01]
 - Dependabot opens at most one grouped devDependency PR a month and no longer proposes GitHub
   Actions bumps, which are maintained by hand; security alerts and security updates are on. [2026-12-01]
 - Dev dependency markdownlint 0.41.1 → 0.42.2; the docs lint clean under it. [2026-12-01]
